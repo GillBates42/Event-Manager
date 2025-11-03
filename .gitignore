@@ -1,0 +1,19 @@
+# Node.js
+node_modules/
+package-lock.json
+
+# TypeScript
+dist/
+.tsbuildinfo
+
+# Betriebssystem spezifisch
+Thumbs.db
+.DS_Store
+
+# Editor spezifisch
+.vscode/
+
+# Sonstige temporäre Dateien
+*.log
+*.tmp
+

@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./Backend
+    container_name: fwe-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/fwe?schema=public
+    depends_on:
+      - db
+    # volumes:
+    #   - ./Backend:/app
+
+  frontend:
+    build: ./Frontend
+    container_name: fwe-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    container_name: fwe-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: fwe
+    ports:
+      - "5432:5432"
+    volumes:
+      - fwe_db:/var/lib/postgresql/data
+
+volumes:
+  fwe_db:

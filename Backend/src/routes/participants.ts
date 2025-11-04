@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { asc, eq } from "drizzle-orm";
-import { db, schema } from "../db/index.js";
+import { db, schema } from "../database/index.js";
 import { participantCreateSchema, participantUpdateSchema } from "../validation/participant.js";
 
 export const participantsRouter = Router();

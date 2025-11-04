@@ -1,32 +1,31 @@
 import { useEffect, useState } from "react";
 
-interface Event {
-  id: number;
-  title: string;
-  date: string;
-}
+type EventsResponse = {
+  items: unknown[];
+  page: number;
+  pageSize: number;
+  total: number;
+};
 
 function App() {
-  const [events, setEvents] = useState<Event[]>([]);
+  const [data, setData] = useState<EventsResponse | null>(null);
 
   useEffect(() => {
-    fetch("http://localhost:3000/events")
+    fetch("http://localhost:3000/api/events")
       .then((res) => res.json())
-      .then((data) => setEvents(data));
+      .then((json: EventsResponse) => setData(json))
+      .catch(() => setData(null));
   }, []);
 
   return (
-    <div>
-      <h1>Eventplaner</h1>
-      <ul>
-        {events.map((e) => (
-          <li key={e.id}>
-            {e.title} - {e.date}
-          </li>
-        ))}
-      </ul>
-    </div>
+  <div>
+    <h1>Eventplaner</h1>
+    <p>Seite: {data?.page}</p>
+    <p>Seitengröße: {data?.pageSize}</p>
+    <p>Gesamt: {data?.total}</p>
+  </div>
   );
+
 }
 
 export default App;

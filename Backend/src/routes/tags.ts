@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { asc, eq } from "drizzle-orm";
-import { db, schema } from "../db/index.js";
+import { db, schema } from "../database/index.js";
 import { tagCreateSchema, tagUpdateSchema } from "../validation/tag.js";
 
 export const tagsRouter = Router();

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { and, asc, eq, gte, ilike, lte, or, sql } from "drizzle-orm";
-import { db, schema } from "../db/index.js";
+import { db, schema } from "../database/index.js";
 import { eventCreateSchema, eventQuerySchema, eventUpdateSchema } from "../validation/event.js";
 
 export const eventsRouter = Router();

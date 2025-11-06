@@ -23,7 +23,7 @@ services:
       - backend
 
   db:
-    image: postgres:16-alpine
+    image: postgres:latest
     container_name: fwe-db
     restart: unless-stopped
     environment:

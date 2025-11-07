@@ -44,7 +44,7 @@ export const createEventZodSchema = createInsertSchema(event, {
       .optional(),
     // Participants sind optional und können als Array von Objekten angegeben werden  
     // Jedes Participant-Objekt muss entweder eine ID (existierender Participant) oder Email (neuer Participant) haben
-    participantIds: z
+    participants: z
       .array(
         z
           .object({
@@ -91,7 +91,7 @@ export const updateEventZodSchema = createInsertSchema(event, {
       .optional(),
     // Participants sind optional und können als Array von Objekten angegeben werden  
     // Jedes Participant-Objekt muss entweder eine ID (existierender Participant) oder Email (neuer Participant) haben
-    participantIds: z
+    participants: z
       .array(
         z
           .object({

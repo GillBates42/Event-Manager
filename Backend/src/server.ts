@@ -1,13 +1,54 @@
-import express from "express";
-import cors from "cors";
+import * as http from 'http';
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+import { App } from './app';
+import { EnvType } from './config/env.config';
 
-// Die Variable wird _req statt req gennant, um anzuzeigen, dass sie nicht verwendet wird
-app.get("/events", (_req, res) => {
-  res.json([{ id: 1, title: "Workshop", date: "2025-10-15" }]);
-});
+export class Server {
+  constructor(
+    private readonly _app: App,
+    private readonly _config: EnvType,
+  ) {}
 
-app.listen(3000, () => console.log("Backend läuft auf http://localhost:3000/events"));
+  start = async () => {
+    const server = this._app.listen(this._config.PORT, () => {
+      console.info(`Listening to port ${this._config.PORT}`);
+    });
+
+    this._handleUnexpectedErrors(server);
+    this._handleSigterm(server);
+  };
+
+  private _handleExit = (server: http.Server) => {
+    if (server) {
+      server.close(() => {
+        console.info('Server closed');
+        process.exit(1);
+      });
+    } else {
+      process.exit(1);
+    }
+  };
+
+  private _handleUnexpectedErrors = (server: http.Server) => {
+    /**
+     * @param error - an unexpected error to handle
+     */
+    const handler = (error: unknown) => {
+      console.error(error);
+      this._handleExit(server);
+    };
+
+    process.on('uncaughtException', handler);
+    process.on('unhandledRejection', handler);
+  };
+
+  private _handleSigterm = (server: http.Server) => {
+    process.on('SIGTERM', () => {
+      console.info('SIGTERM received');
+      if (server) {
+        server.close();
+      }
+    });
+  };
+}
+

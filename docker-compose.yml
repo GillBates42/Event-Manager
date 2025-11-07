@@ -25,13 +25,18 @@ services:
   db:
     image: postgres:latest
     container_name: fwe-db
-    restart: unless-stopped
+    restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: event_user
+      POSTGRES_PASSWORD: securePassword123!
       POSTGRES_DB: fwe
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'diary_db_user', '-d', 'diary_database']
+      interval: 5s
+      timeout: 5s
+      retries: 5
     volumes:
       - fwe_db:/var/lib/postgresql/data
 

@@ -11,7 +11,7 @@ export function globalErrorHandler(
   // (Zod) Eingabedaten sind ungültig (z. B. falscher Typ, fehlendes Feld usw.)
   if (err instanceof ZodError) {
     res.status(400).json({
-      errors: err.errors, 
+      errors: err.issues, 
     });
     return; 
   }

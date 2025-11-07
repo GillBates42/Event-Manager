@@ -4,9 +4,9 @@ import { DiaryEntryController } from './controller/diary-entry.controller';
 import { HealthController } from './controller/health.controller';
 import { TagController } from './controller/tag.controller';
 import { Database, db } from './database';
-import { DiaryEntryRepository } from './database/repository/diary-entry.repository';
+import { EventRepository } from './database/repository/event.repository';
 import { TagRepository } from './database/repository/tag.repository';
-import { UserRepository } from './database/repository/user.repository';
+import { ParticipantRepository } from './database/repository/participant.repository';
 import { Routes } from './routes/routes';
 import { Server } from './server';
 
@@ -16,8 +16,8 @@ export const DI = {} as {
   server: Server;
   routes: Routes;
   repositories: {
-    diaryEntry: DiaryEntryRepository;
-    user: UserRepository;
+    event: EventRepository;
+    participant: ParticipantRepository;
     tag: TagRepository;
   };
   controllers: {
@@ -33,15 +33,15 @@ export function initializeDependencyInjection() {
 
   // Initialize repositories
   DI.repositories = {
-    diaryEntry: new DiaryEntryRepository(DI.db),
-    user: new UserRepository(DI.db),
+    event: new EventRepository(DI.db),
+    participant: new ParticipantRepository(DI.db),
     tag: new TagRepository(DI.db),
   };
 
   // Initialize controllers
   DI.controllers = {
     diaryEntry: new DiaryEntryController(
-      DI.repositories.diaryEntry,
+      DI.repositories.event,
       DI.repositories.tag,
     ),
     health: new HealthController(),

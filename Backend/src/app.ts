@@ -1,6 +1,6 @@
 import express, { Application } from 'express';
 import helmet from 'helmet';
-
+import cors from 'cors';
 import { Routes } from './routes/routes';
 import { globalErrorHandler } from './utils/global-error';
 
@@ -16,6 +16,7 @@ export class App {
 
   private _registerMiddlewares() {
     // Middlewares could also be injected via constructor which would be even better and easily testable
+    this.app.use(cors({ origin: true, credentials: true }));
     this.app.use(helmet());
     this.app.use(express.json());
 

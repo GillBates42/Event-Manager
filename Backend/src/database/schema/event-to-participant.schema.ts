@@ -5,7 +5,7 @@ import { event } from './event.schema';
 import { participant } from './participant.schema';
 
 export const eventToParticipant = pgTable(
-  'event_to_participants',
+  'event_participants',
   {
     eventId: uuid()
       .notNull()

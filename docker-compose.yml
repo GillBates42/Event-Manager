@@ -8,9 +8,10 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=development
-      - DATABASE_URL=postgresql://postgres:postgres@db:5432/fwe?schema=public
+      - DATABASE_URL=postgresql://event_user:securePassword123%21@db:5432/fwe
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     # volumes:
     #   - ./Backend:/app
 
@@ -23,22 +24,25 @@ services:
       - backend
 
   db:
-    image: postgres:latest
+    image: postgres:16-alpine
     container_name: fwe-db
     restart: always
     environment:
       POSTGRES_USER: event_user
       POSTGRES_PASSWORD: securePassword123!
       POSTGRES_DB: fwe
+      # Workaround für Windows: eigener Unterordner im Datenverzeichnis
+      PGDATA: /var/lib/postgresql/data/pgdata
     ports:
       - "5432:5432"
     healthcheck:
-      test: ['CMD', 'pg_isready', '-U', 'diary_db_user', '-d', 'diary_database']
+      test: ['CMD', 'pg_isready', '-U', 'event_user', '-d', 'fwe', '-h', '127.0.0.1']
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
     volumes:
-      - fwe_db:/var/lib/postgresql/data
+      # WICHTIG: direkt auf PGDATA mounten
+      - fwe_db:/var/lib/postgresql/data/pgdata
 
 volumes:
   fwe_db:

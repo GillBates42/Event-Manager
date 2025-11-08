@@ -1,0 +1,448 @@
+openapi: 3.1.0
+info:
+  title: Event Management API
+  version: "1.0"
+servers:
+  - url: "http://localhost:3000/api"
+paths:
+  /events:
+    get:
+      summary: Get all events
+      tags: []
+      parameters:
+        - in: query
+          name: withRelations
+          schema:
+            type: boolean
+            default: true
+          description: Whether to include tags and participants
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+      operationId: get-events
+    post:
+      summary: Create a new event
+      operationId: post-events
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEventRequest"
+  "/events/{id}":
+    parameters:
+      - schema:
+          type: string
+          format: uuid
+        name: id
+        in: path
+        required: true
+    put:
+      summary: Update event
+      operationId: put-events-id
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEventRequest"
+    delete:
+      summary: Delete event
+      operationId: delete-events-id
+      responses:
+        "204":
+          description: No Content
+
+  /tags:
+    get:
+      summary: Get all tags
+      tags: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tag"
+      operationId: get-tags
+    post:
+      summary: Create a new tag
+      operationId: post-tags
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tag"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTagRequest"
+  "/tags/{id}":
+    parameters:
+      - schema:
+          type: string
+          format: uuid
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get tag by ID
+      operationId: get-tags-id
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tag"
+    put:
+      summary: Update tag
+      operationId: put-tags-id
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tag"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTagRequest"
+    delete:
+      summary: Delete tag
+      operationId: delete-tags-id
+      responses:
+        "204":
+          description: No Content
+
+  /participants:
+    get:
+      summary: Get all participants
+      tags: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Participant"
+      operationId: get-participants
+    post:
+      summary: Create a new participant
+      operationId: post-participants
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Participant"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateParticipantRequest"
+  "/participants/{id}":
+    parameters:
+      - schema:
+          type: string
+          format: uuid
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get participant by ID
+      operationId: get-participants-id
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Participant"
+    put:
+      summary: Update participant
+      operationId: put-participants-id
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Participant"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateParticipantRequest"
+    delete:
+      summary: Delete participant
+      operationId: delete-participants-id
+      responses:
+        "204":
+          description: No Content
+
+components:
+  schemas:
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        location:
+          type: string
+        imageUrl:
+          type: string
+        startDatetime:
+          type: string
+          format: date-time
+        endDatetime:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        eventToTags:
+          type: array
+          items:
+            $ref: "#/components/schemas/EventToTag"
+        eventToParticipants:
+          type: array
+          items:
+            $ref: "#/components/schemas/EventToParticipant"
+      required:
+        - id
+        - title
+        - description
+        - location
+        - imageUrl
+        - startDatetime
+        - createdAt
+        - updatedAt
+
+    CreateEventRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        location:
+          type: string
+        imageUrl:
+          type: string
+        startDatetime:
+          type: string
+          format: date-time
+        endDatetime:
+          type: string
+          format: date-time
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/TagInput"
+        participants:
+          type: array
+          items:
+            $ref: "#/components/schemas/ParticipantInput"
+      required:
+        - title
+        - description
+        - location
+        - imageUrl
+        - startDatetime
+
+    UpdateEventRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        location:
+          type: string
+        imageUrl:
+          type: string
+        startDatetime:
+          type: string
+          format: date-time
+        endDatetime:
+          type: string
+          format: date-time
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/TagInput"
+        participants:
+          type: array
+          items:
+            $ref: "#/components/schemas/ParticipantInput"
+
+    Tag:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        color:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - color
+        - createdAt
+        - updatedAt
+
+    CreateTagRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        color:
+          type: string
+      required:
+        - name
+        - color
+
+    UpdateTagRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        color:
+          type: string
+
+    Participant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - createdAt
+        - updatedAt
+
+    CreateParticipantRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+      required:
+        - name
+        - email
+
+    UpdateParticipantRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+
+    EventToTag:
+      type: object
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        tagId:
+          type: string
+          format: uuid
+        tag:
+          $ref: "#/components/schemas/Tag"
+
+    EventToParticipant:
+      type: object
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        participantId:
+          type: string
+          format: uuid
+        participant:
+          $ref: "#/components/schemas/Participant"
+
+    TagInput:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        color:
+          type: string
+
+    ParticipantInput:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email

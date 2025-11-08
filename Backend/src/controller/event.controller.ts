@@ -42,10 +42,10 @@ export class EventController {
 
     if (validatedData.tags) {
       for (const tag of validatedData.tags) {
-        if (tag.id) {
+        if (tag.name) {
           const existingTag = await this.tagRepository.getTagByNameOrId(
-            [tag.id],
             [],
+            [tag.name],
           );
 
           if (existingTag) {
@@ -60,10 +60,10 @@ export class EventController {
 
     if (validatedData.participants) {
       for (const participant of validatedData.participants) {
-        if (participant.id) {
+        if (participant.email) {
           const existingParticipant = await this.participantRepository.getParticipantByIdOrEmail(
-            [participant.id],
             [],
+            [participant.email],
           );
 
           if (existingParticipant) {

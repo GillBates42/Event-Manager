@@ -15,6 +15,7 @@ export class EventRepository {
         eventToTags: { with: { tag: true } },
         eventToParticipants: { with: { participant: true } },
       } : undefined,
+      orderBy: (t, { asc }) => [asc(t.title)],
     });
   }
 

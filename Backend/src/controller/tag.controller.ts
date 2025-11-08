@@ -33,6 +33,7 @@ export class TagController {
   }
 
   async createTag(req: Request, res: Response): Promise<void> {
+    console.log('Creating tag with data:', req.body);
     const validatedData = createTagZodSchema.parse(req.body);
 
     const createdTag = await this.tagRepository.createTag(validatedData);

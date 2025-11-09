@@ -25,7 +25,7 @@ export const BaseLayout = ({ children }: { children: React.ReactNode }) => {
               asChild 
               variant={location.pathname === "/participants" ? "default" : "ghost"}
             >
-              <Link to="/participants">Participants</Link>
+              <Link to="/participants">Teilnehmer</Link>
             </Button>
           </nav>
         </div>

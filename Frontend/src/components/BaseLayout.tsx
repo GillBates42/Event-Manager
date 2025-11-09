@@ -1,19 +1,36 @@
-import { ColorModeToggle } from "@/components/ColorModeToggle.tsx";
+import { Link, useLocation } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 export const BaseLayout = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <header className="p-4 bg-accent flex items-center">
-        <a href="/" className="text-xl font-bold">
-          FWE WS25/26
-        </a>
-        <div className="flex-1"></div>
+  const location = useLocation();
 
-        <div className="flex gap-4 items-center">
-          <ColorModeToggle />
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b">
+        <div className="container mx-auto px-4 py-4">
+          <nav className="flex gap-4">
+            <Button 
+              asChild 
+              variant={location.pathname === "/events" ? "default" : "ghost"}
+            >
+              <Link to="/events">Events</Link>
+            </Button>
+            <Button 
+              asChild 
+              variant={location.pathname === "/tags" ? "default" : "ghost"}
+            >
+              <Link to="/tags">Tags</Link>
+            </Button>
+            <Button 
+              asChild 
+              variant={location.pathname === "/participants" ? "default" : "ghost"}
+            >
+              <Link to="/participants">Participants</Link>
+            </Button>
+          </nav>
         </div>
       </header>
-      <main className="flex-1 px-4 py-8 overflow-x-hidden flex flex-col mx-auto max-w-[90rem] w-full">
+      <main className="container mx-auto px-4 py-8">
         {children}
       </main>
     </div>

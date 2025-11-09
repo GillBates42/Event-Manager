@@ -31,6 +31,7 @@ export class EventController {
   }
 
   async createEvent(req: Request, res: Response): Promise<void> {
+    console.log('Creating event with data:', req.body);
     const validatedData = createEventZodSchema.parse(req.body);
 
     const createdEvent = await this.eventRepository.createEvent(validatedData);

@@ -1,31 +1,33 @@
-import { useEffect, useState } from "react";
-
-type EventsResponse = {
-  items: unknown[];
-  page: number;
-  pageSize: number;
-  total: number;
-};
+import { ColorModeProvider } from "@/providers/ColorModeProvider";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+} from "react-router-dom";
+import { EventsPage } from "@/pages/events/EventsPage";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { useMemo } from "react";
 
 function App() {
-  const [data, setData] = useState<EventsResponse | null>(null);
-
-  useEffect(() => {
-    fetch("http://localhost:3000/api/events")
-      .then((res) => res.json())
-      .then((json: EventsResponse) => setData(json))
-      .catch(() => setData(null));
-  }, []);
-
+  // QueryClient mit useMemo optimieren
+  const queryClient = useMemo(() => new QueryClient(), []);
+  
   return (
-  <div>
-    <h1>Eventplaner</h1>
-    <p>Seite: {data?.page}</p>
-    <p>Seitengröße: {data?.pageSize}</p>
-    <p>Gesamt: {data?.total}</p>
-  </div>
+    <QueryClientProvider client={queryClient}>
+      <ColorModeProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" index element={<Navigate to="/events" />} />
+            <Route path="/events" element={<EventsPage />} />
+            {/* Weitere Routes kommen hier */}
+          </Routes>
+        </BrowserRouter>
+      </ColorModeProvider>
+      <TanStackDevtools />
+    </QueryClientProvider>
   );
-
 }
 
 export default App;

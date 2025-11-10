@@ -7,43 +7,30 @@ import { participant } from '../database/schema/participant.schema';
 
 export const selectEventZodSchema = createSelectSchema(event);
 /**
- * Create Event Schema - Definiert die Validierung für das Erstellen eines neuen Events
- * .pick() wählt nur die Felder aus, die vom User angegeben werden müssen
- * .extend() fügt zusätzliche Felder für Relations hinzu (Tags und Participants)
+ * Create Event Schema
  */
-
 export const createEventZodSchema = createInsertSchema(event, {
   title: z.string().min(1).max(255),
   description: z.string().min(1),
   location: z.string().min(1).max(255),
-  imageUrl: z.string().url(),
-  startDatetime: z.coerce.date(),                  // neu
+  startDatetime: z.coerce.date(),
 })
   .pick({
     title: true,
     description: true,
     location: true,
-    imageUrl: true,
-    startDatetime: true,          // neu
+    startDatetime: true,
   })
   .extend({
-    // Tags sind optional und können als Array von Objekten angegeben werden
-    // Jedes Tag-Objekt muss entweder eine ID (existierendes Tag) oder einen Namen (neues Tag) haben
     tags: z
       .array(
-        z
-          .object({
-            id: z.string().uuid().optional(),
-            name: z.string().min(1).max(255).optional(),
-            color: z.string().min(1).max(64).optional(),
-          })
-          .refine((data) => data.id ?? data.name, {
-            message: 'At least one of id or name must be provided',
-          }),
+        z.object({
+          id: z.string().uuid(),
+          name: z.string().min(1).max(255).optional(),
+          color: z.string().min(1).max(255).optional(),
+        })
       )
       .optional(),
-    // Participants sind optional und können als Array von Objekten angegeben werden  
-    // Jedes Participant-Objekt muss entweder eine ID (existierender Participant) oder Email (neuer Participant) haben
     participants: z
       .array(
         z
@@ -57,7 +44,7 @@ export const createEventZodSchema = createInsertSchema(event, {
           }),
       )
       .optional(),
-  })
+  });
 
 const idRefSchema = z.object({ id: z.string().uuid() });
 
@@ -65,10 +52,9 @@ export const updateEventZodSchema = z.object({
   title: z.string().min(1).optional(),
   description: z.string().optional(),
   location: z.string().optional(),
-  imageUrl: z.string().url().optional(),
   startDatetime: z.coerce.date().optional(),
-  tags: z.array(idRefSchema).optional(),         // vorhanden => ersetzen
-  participants: z.array(idRefSchema).optional(), // vorhanden => ersetzen
+  tags: z.array(idRefSchema).optional(),
+  participants: z.array(idRefSchema).optional(),
 });
 
 // Tag Schemas

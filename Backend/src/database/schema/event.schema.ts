@@ -10,7 +10,6 @@ export const event = pgTable('events', {
   title: varchar({ length: 255 }).notNull(),
   description: text().notNull(),
   location: varchar({ length: 255 }).notNull(),
-  imageUrl: text().notNull(),
   startDatetime: timestamp().notNull(),      // hinzugefügt
 });
 

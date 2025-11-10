@@ -11,7 +11,6 @@ CREATE TABLE IF NOT EXISTS "events" (
   "description" text,
   "location" varchar(255),
   "start_datetime" timestamp NOT NULL,
-  "end_datetime" timestamp,
   "image_url" text,
   "created_at" timestamp DEFAULT now() NOT NULL,
   "updated_at" timestamp DEFAULT now() NOT NULL

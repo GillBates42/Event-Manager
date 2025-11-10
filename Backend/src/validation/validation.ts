@@ -18,7 +18,6 @@ export const createEventZodSchema = createInsertSchema(event, {
   location: z.string().min(1).max(255),
   imageUrl: z.string().url(),
   startDatetime: z.coerce.date(),                  // neu
-  endDatetime: z.coerce.date().optional(),         // neu (optional)
 })
   .pick({
     title: true,
@@ -26,7 +25,6 @@ export const createEventZodSchema = createInsertSchema(event, {
     location: true,
     imageUrl: true,
     startDatetime: true,          // neu
-    endDatetime: true,            // neu
   })
   .extend({
     // Tags sind optional und können als Array von Objekten angegeben werden
@@ -69,7 +67,6 @@ export const updateEventZodSchema = z.object({
   location: z.string().optional(),
   imageUrl: z.string().url().optional(),
   startDatetime: z.coerce.date().optional(),
-  endDatetime: z.coerce.date().optional(),
   tags: z.array(idRefSchema).optional(),         // vorhanden => ersetzen
   participants: z.array(idRefSchema).optional(), // vorhanden => ersetzen
 });

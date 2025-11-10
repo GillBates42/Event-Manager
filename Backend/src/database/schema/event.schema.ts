@@ -12,7 +12,6 @@ export const event = pgTable('events', {
   location: varchar({ length: 255 }).notNull(),
   imageUrl: text().notNull(),
   startDatetime: timestamp().notNull(),      // hinzugefügt
-  endDatetime: timestamp().array().$type<Date | null>(), // falls optional; sonst timestamp().optional()
 });
 
 export const eventRelations = relations(event, ({ many }) => ({

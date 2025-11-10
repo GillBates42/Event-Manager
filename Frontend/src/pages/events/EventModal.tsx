@@ -83,7 +83,7 @@ export const EventModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent>
+      <DialogContent showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>{initialValues ? "Event bearbeiten" : "Neues Event"}</DialogTitle>
         </DialogHeader>

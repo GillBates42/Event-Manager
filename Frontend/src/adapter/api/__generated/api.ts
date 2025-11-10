@@ -373,6 +373,45 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Get all events for a tag
+         * @param {string} id 
+         * @param {boolean} [withRelations] Whether to include tags and participants
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTagsIdEvents: async (id: string, withRelations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getTagsIdEvents', 'id', id)
+            const localVarPath = `/tags/{id}/events`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (withRelations !== undefined) {
+                localVarQueryParameter['withRelations'] = withRelations;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Create a new event
          * @param {CreateEventRequest} [createEventRequest] 
          * @param {*} [options] Override http request option.
@@ -700,6 +739,20 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Get all events for a tag
+         * @param {string} id 
+         * @param {boolean} [withRelations] Whether to include tags and participants
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTagsIdEvents(id: string, withRelations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Event>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTagsIdEvents(id, withRelations, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getTagsIdEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Create a new event
          * @param {CreateEventRequest} [createEventRequest] 
          * @param {*} [options] Override http request option.
@@ -868,6 +921,17 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @summary Get all events for a tag
+         * @param {string} id 
+         * @param {boolean} [withRelations] Whether to include tags and participants
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTagsIdEvents(id: string, withRelations?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<Array<Event>> {
+            return localVarFp.getTagsIdEvents(id, withRelations, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Create a new event
          * @param {CreateEventRequest} [createEventRequest] 
          * @param {*} [options] Override http request option.
@@ -1020,6 +1084,18 @@ export class DefaultApi extends BaseAPI {
      */
     public getTagsId(id: string, options?: RawAxiosRequestConfig) {
         return DefaultApiFp(this.configuration).getTagsId(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get all events for a tag
+     * @param {string} id 
+     * @param {boolean} [withRelations] Whether to include tags and participants
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getTagsIdEvents(id: string, withRelations?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getTagsIdEvents(id, withRelations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

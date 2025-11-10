@@ -10,10 +10,13 @@ import {
   useDeleteTag,
   useUpdateTag,
 } from "@/adapter/api/useTags";
+import { TagEventsModal } from "@/pages/tags/TagEventsModal";
 
 export const TagsPage = () => {
   const [dialogIsOpen, setDialogIsOpen] = useState(false);
   const [tagToBeUpdated, setTagToBeUpdated] = useState<AppTag | null>(null);
+  const [selectedTag, setSelectedTag] = useState<AppTag | null>(null);
+  const [showEvents, setShowEvents] = useState(false);
 
   const { data, isLoading } = useTags();
   const { mutate: createTag } = useCreateTag();
@@ -37,6 +40,11 @@ export const TagsPage = () => {
     setDialogIsOpen(true);
   }, []);
 
+  const onClickShowEvents = useCallback((tag: AppTag) => {
+    setSelectedTag(tag);
+    setShowEvents(true);
+  }, []);
+
   return (
     <BaseLayout>
       <h1 className="text-2xl font-bold mb-4">Tags</h1>
@@ -56,8 +64,14 @@ export const TagsPage = () => {
           data={data ?? []}
           onClickDeleteTag={(tag) => deleteTag(tag.id)}
           onClickUpdateTag={onClickUpdateTag}
+          onClickShowEvents={onClickShowEvents}
         />
       )}
+      <TagEventsModal
+        tag={selectedTag}
+        open={showEvents}
+        onOpenChange={(open) => setShowEvents(open)}
+      />
     </BaseLayout>
   );
 };

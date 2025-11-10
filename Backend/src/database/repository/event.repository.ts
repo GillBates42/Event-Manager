@@ -134,4 +134,24 @@ export class EventRepository {
       }
     });
   }
+
+  // Holt alle Events zu einer Tag-ID. Vermeidet Subquery-Typinkompatibilität, indem zuerst die IDs geholt werden.
+  async getEventsByTagId(tagId: string, includeRelations = true) {
+    const rows = await this.database
+      .select({ eventId: eventToTag.eventId })
+      .from(eventToTag)
+      .where(eq(eventToTag.tagId, tagId));
+
+    const eventIds = rows.map(r => r.eventId);
+    if (eventIds.length === 0) return [];
+
+    return this.database.query.event.findMany({
+      with: includeRelations ? {
+        eventToTags: { with: { tag: true } },
+        eventToParticipants: { with: { participant: true } },
+      } : undefined,
+      where: (events, { inArray }) => inArray(events.id, eventIds),
+      orderBy: (t, { asc }) => [asc(t.startDatetime)],
+    });
+  }
 }

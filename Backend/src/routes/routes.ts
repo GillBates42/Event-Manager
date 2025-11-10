@@ -52,6 +52,10 @@ export class Routes {
       '/tags/:id',
       this.tagController.getTagById.bind(this.tagController),
     );
+    this.router.get(
+      '/tags/:id/events',
+      this.tagController.getEventsForTag.bind(this.tagController),
+    );
     this.router.post(
       '/tags',
       this.tagController.createTag.bind(this.tagController),

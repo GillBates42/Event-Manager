@@ -140,6 +140,35 @@ paths:
         "204":
           description: No Content
 
+  "/tags/{id}/events":
+    parameters:
+      - schema:
+          type: string
+          format: uuid
+        name: id
+        in: path
+        required: true
+      - in: query
+        name: withRelations
+        schema:
+          type: boolean
+          default: true
+        description: Whether to include tags and participants
+    get:
+      summary: Get all events for a tag
+      operationId: get-tags-id-events
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+        "404":
+          description: Tag not found
+
   /participants:
     get:
       summary: Get all participants

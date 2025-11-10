@@ -7,19 +7,21 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Pencil, Trash2 } from "lucide-react";
+import { Eye, Pencil, Trash2 } from "lucide-react";
 import type { AppTag } from "@/adapter/api/useTags";
 
 export type TagTableProps = {
   data: AppTag[];
   onClickDeleteTag: (tag: AppTag) => void;
   onClickUpdateTag: (tag: AppTag) => void;
+  onClickShowEvents?: (tag: AppTag) => void;
 };
 
 export const TagTable = ({
   data,
   onClickDeleteTag,
   onClickUpdateTag,
+  onClickShowEvents,
 }: TagTableProps) => {
   return (
     <Table>
@@ -50,6 +52,16 @@ export const TagTable = ({
             </TableCell>
             <TableCell>
               <div className="flex space-x-2">
+                {onClickShowEvents && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => onClickShowEvents(tag)}
+                    aria-label="Events anzeigen"
+                  >
+                    <Eye className="h-4 w-4" />
+                  </Button>
+                )}
                 <Button
                   variant="ghost"
                   size="icon"

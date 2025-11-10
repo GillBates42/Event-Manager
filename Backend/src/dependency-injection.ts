@@ -48,7 +48,7 @@ export function initializeDependencyInjection() {
       DI.repositories.participant,
     ),
     health: new HealthController(),
-    tag: new TagController(DI.repositories.tag),
+    tag: new TagController(DI.repositories.tag, DI.repositories.event),
     participant: new ParticipantController(DI.repositories.participant),
   };
 

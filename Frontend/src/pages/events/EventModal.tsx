@@ -23,7 +23,6 @@ export type EventFormData = {
   description: string;
   location: string;
   startDatetime: string;
-  endDatetime?: string;
   imageUrl?: string;
   tagIds: string[]; // Neu: Ausgewählte Tag-IDs
   participantIds: string[]; // Neu: Ausgewählte Participant-IDs
@@ -41,7 +40,6 @@ const formSchema = z.object({
   description: z.string().min(1, "Beschreibung ist erforderlich"),
   location: z.string().min(1, "Ort ist erforderlich"),
   startDatetime: z.string().min(1, "Startdatum ist erforderlich"),
-  endDatetime: z.string().optional(),
   imageUrl: z.string().url().optional().or(z.literal('')),
   tagIds: z.array(z.string()).default([]),
   participantIds: z.array(z.string()).default([]),
@@ -66,7 +64,6 @@ export const EventModal = ({
       description: initialValues?.description ?? "",
       location: initialValues?.location ?? "",
       startDatetime: initialValues?.startDatetime ? new Date(initialValues.startDatetime).toISOString().slice(0, 16) : "",
-      endDatetime: initialValues?.endDatetime ? new Date(initialValues.endDatetime).toISOString().slice(0, 16) : "",
       imageUrl: initialValues?.imageUrl ?? "",
       tagIds: initialValues?.eventToTags?.map(et => et.tag?.id).filter(Boolean) as string[] ?? [],
       participantIds: initialValues?.eventToParticipants?.map(ep => ep.participant?.id).filter(Boolean) as string[] ?? [],
@@ -85,7 +82,6 @@ export const EventModal = ({
       tagIds,
       participantIds,
       startDatetime: new Date(values.startDatetime).toISOString(),
-      endDatetime: values.endDatetime ? new Date(values.endDatetime).toISOString() : undefined,
     });
   };
 
@@ -127,12 +123,6 @@ export const EventModal = ({
                 <FormInput
                   name="startDatetime"
                   label="Startdatum"
-                  type="datetime-local"
-                />
-
-                <FormInput
-                  name="endDatetime"
-                  label="Enddatum"
                   type="datetime-local"
                 />
               </div>

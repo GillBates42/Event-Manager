@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **location** | **string** |  | [default to undefined]
 **imageUrl** | **string** |  | [default to undefined]
 **startDatetime** | **string** |  | [default to undefined]
-**endDatetime** | **string** |  | [optional] [default to undefined]
 **tags** | [**Array&lt;TagInput&gt;**](TagInput.md) |  | [optional] [default to undefined]
 **participants** | [**Array&lt;ParticipantInput&gt;**](ParticipantInput.md) |  | [optional] [default to undefined]
 
@@ -25,7 +24,6 @@ const instance: CreateEventRequest = {
     location,
     imageUrl,
     startDatetime,
-    endDatetime,
     tags,
     participants,
 };

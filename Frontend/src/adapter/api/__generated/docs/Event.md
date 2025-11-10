@@ -11,7 +11,6 @@ Name | Type | Description | Notes
 **location** | **string** |  | [default to undefined]
 **imageUrl** | **string** |  | [default to undefined]
 **startDatetime** | **string** |  | [default to undefined]
-**endDatetime** | **string** |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 **eventToTags** | [**Array&lt;EventToTag&gt;**](EventToTag.md) |  | [optional] [default to undefined]
@@ -29,7 +28,6 @@ const instance: Event = {
     location,
     imageUrl,
     startDatetime,
-    endDatetime,
     createdAt,
     updatedAt,
     eventToTags,

@@ -29,7 +29,6 @@ export interface CreateEventRequest {
     'location': string;
     'imageUrl': string;
     'startDatetime': string;
-    'endDatetime'?: string;
     'tags'?: Array<TagInput>;
     'participants'?: Array<ParticipantInput>;
 }
@@ -48,7 +47,6 @@ export interface Event {
     'location': string;
     'imageUrl': string;
     'startDatetime': string;
-    'endDatetime'?: string;
     'createdAt': string;
     'updatedAt': string;
     'eventToTags'?: Array<EventToTag>;
@@ -94,7 +92,6 @@ export interface UpdateEventRequest {
     'location'?: string;
     'imageUrl'?: string;
     'startDatetime'?: string;
-    'endDatetime'?: string;
     'tags'?: Array<TagInput>;
     'participants'?: Array<ParticipantInput>;
 }

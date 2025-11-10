@@ -228,9 +228,6 @@ components:
         startDatetime:
           type: string
           format: date-time
-        endDatetime:
-          type: string
-          format: date-time
         createdAt:
           type: string
           format: date-time
@@ -269,9 +266,6 @@ components:
         startDatetime:
           type: string
           format: date-time
-        endDatetime:
-          type: string
-          format: date-time
         tags:
           type: array
           items:
@@ -299,9 +293,6 @@ components:
         imageUrl:
           type: string
         startDatetime:
-          type: string
-          format: date-time
-        endDatetime:
           type: string
           format: date-time
         tags:

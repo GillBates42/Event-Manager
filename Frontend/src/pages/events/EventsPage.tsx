@@ -27,7 +27,6 @@ export const EventsPage = () => {
     location: data.location!,
     imageUrl: data.imageUrl!,
     startDatetime: data.startDatetime!,
-    endDatetime: data.endDatetime ?? undefined,
     tagIds: data.tagIds ?? [],
     participantIds: data.participantIds ?? [],
   });

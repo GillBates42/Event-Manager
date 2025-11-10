@@ -27,7 +27,6 @@ export const TagTable = ({
         <TableRow>
           <TableHead>Name</TableHead>
           <TableHead>Farbe</TableHead>
-          <TableHead>Vorschau</TableHead>
           <TableHead>Erstellt am</TableHead>
           <TableHead>Aktionen</TableHead>
         </TableRow>
@@ -37,12 +36,13 @@ export const TagTable = ({
           <TableRow key={tag.id}>
             <TableCell className="font-medium">{tag.name}</TableCell>
             <TableCell>
-              <code>{tag.color}</code>
-            </TableCell>
-            <TableCell>
               <div
                 className="w-8 h-8 rounded-full border"
-                style={{ backgroundColor: tag.color }}
+                style={{ 
+                  backgroundColor: tag.color,
+                  color: 'white',
+                  border: `4px solid ${tag.color}`,
+                }}
               />
             </TableCell>
             <TableCell>

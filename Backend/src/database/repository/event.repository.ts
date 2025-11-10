@@ -112,4 +112,26 @@ export class EventRepository {
       ),
     );
   }
+
+  async replaceEventTags(eventId: string, tagIds: string[]): Promise<void> {
+    await this.database.transaction(async (tx) => {
+      await tx.delete(eventToTag).where(eq(eventToTag.eventId, eventId));
+      if (tagIds.length) {
+        await tx.insert(eventToTag).values(
+          tagIds.map((tagId) => ({ eventId, tagId }))
+        );
+      }
+    });
+  }
+
+  async replaceEventParticipants(eventId: string, participantIds: string[]): Promise<void> {
+    await this.database.transaction(async (tx) => {
+      await tx.delete(eventToParticipant).where(eq(eventToParticipant.eventId, eventId));
+      if (participantIds.length) {
+        await tx.insert(eventToParticipant).values(
+          participantIds.map((participantId) => ({ eventId, participantId }))
+        );
+      }
+    });
+  }
 }

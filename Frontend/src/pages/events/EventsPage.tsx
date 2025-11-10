@@ -20,14 +20,29 @@ export const EventsPage = () => {
   const { mutate: deleteEvent } = useDeleteEvent();
   const { mutate: updateEvent } = useUpdateEvent();
 
+  // Hilfsfunktion: FormData -> API Payload (Create/Update)
+  const mapFormDataToPayload = (data: EventFormData) => ({
+    title: data.title!,
+    description: data.description!,
+    location: data.location!,
+    imageUrl: data.imageUrl!,
+    startDatetime: data.startDatetime!,
+    endDatetime: data.endDatetime ?? undefined,
+    tagIds: data.tagIds ?? [],
+    participantIds: data.participantIds ?? [],
+  });
+
   const onCreateEvent = async (data: EventFormData) => {
-    createEvent(data);
+    const payload = mapFormDataToPayload(data);
+    createEvent(payload);
     setDialogIsOpen(false);
+    setEventToBeUpdated(null);
   };
 
   const onUpdateEvent = async (data: EventFormData) => {
     if (!eventToBeUpdated) return;
-    updateEvent({ id: eventToBeUpdated.id, ...data });
+    const payload = mapFormDataToPayload(data);
+    updateEvent({ id: eventToBeUpdated.id, ...payload });
     setDialogIsOpen(false);
     setEventToBeUpdated(null);
   };
@@ -42,13 +57,23 @@ export const EventsPage = () => {
       <h1 className="text-2xl font-bold mb-4">Events</h1>
       {dialogIsOpen && (
         <EventModal
-          initialValues={eventToBeUpdated}
+          initialValues={eventToBeUpdated} // direkt weitergeben
           isOpen={dialogIsOpen}
-          onClose={() => setDialogIsOpen(false)}
+          onClose={() => {
+            setDialogIsOpen(false);
+            setEventToBeUpdated(null);
+          }}
           onSubmit={eventToBeUpdated ? onUpdateEvent : onCreateEvent}
         />
       )}
-      <Button onClick={() => setDialogIsOpen(true)}>New Event</Button>
+      <Button
+        onClick={() => {
+          setEventToBeUpdated(null); // wichtig beim Neu-Erstellen
+          setDialogIsOpen(true);
+        }}
+      >
+        New Event
+      </Button>
       {isLoading ? (
         <div>Loading...</div>
       ) : (

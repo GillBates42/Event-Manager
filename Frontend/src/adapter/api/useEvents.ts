@@ -8,6 +8,17 @@ export type AppEvent = Event & {
   eventToParticipants?: { participant: { id: string; name: string; email: string } }[];
 };
 
+// Ergänzende Form-Typen mit ID-Arrays
+type CreateEventFormData = Omit<CreateEventRequest, "tags" | "participants"> & {
+  tagIds?: string[];
+  participantIds?: string[];
+};
+
+type UpdateEventFormData = Omit<UpdateEventRequest, "tags" | "participants"> & {
+  tagIds?: string[];
+  participantIds?: string[];
+};
+
 export const useEvents = () => {
   return useQuery({
     queryKey: ["events"],
@@ -21,8 +32,14 @@ export const useEvents = () => {
 export const useCreateEvent = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (eventData: CreateEventRequest) => {
-      const response = await api.postEvents(eventData);
+    mutationFn: async (eventData: CreateEventFormData) => {
+      const requestData: CreateEventRequest & { tagIds?: string[]; participantIds?: string[] } = {
+        ...eventData,
+        tags: (eventData.tagIds ?? []).map((tagId: string) => ({ id: tagId })),
+        participants: (eventData.participantIds ?? []).map((participantId: string) => ({ id: participantId })),
+      };
+      const { tagIds, participantIds, ...cleanData } = requestData;
+      const response = await api.postEvents(cleanData);
       return response.data;
     },
     onSuccess: () => {
@@ -34,8 +51,14 @@ export const useCreateEvent = () => {
 export const useUpdateEvent = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, ...eventData }: { id: string } & UpdateEventRequest) => {
-      const response = await api.putEventsId(id, eventData);
+    mutationFn: async ({ id, ...eventData }: { id: string } & UpdateEventFormData) => {
+      const requestData: UpdateEventRequest & { tagIds?: string[]; participantIds?: string[] } = {
+        ...eventData,
+        tags: (eventData.tagIds ?? []).map((tagId: string) => ({ id: tagId })),
+        participants: (eventData.participantIds ?? []).map((participantId: string) => ({ id: participantId })),
+      };
+      const { tagIds, participantIds, ...cleanData } = requestData;
+      const response = await api.putEventsId(id, cleanData);
       return response.data;
     },
     onSuccess: () => {

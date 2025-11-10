@@ -27,19 +27,21 @@ export const EventTable = ({
       <TableHeader>
         <TableRow>
           <TableHead>Titel</TableHead>
-          <TableHead>Beschreibung</TableHead>
+          <TableHead className="max-w-[200px]">Beschreibung</TableHead>
           <TableHead>Ort</TableHead>
           <TableHead>Startdatum</TableHead>
-          <TableHead>Tags</TableHead>
-          <TableHead>Teilnehmer</TableHead>
-          <TableHead>Aktionen</TableHead>
+          <TableHead className="w-[150px]">Tags</TableHead>
+          <TableHead className="w-[150px]">Teilnehmer</TableHead>
+          <TableHead className="w-[100px]">Aktionen</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {data.map((event) => (
           <TableRow key={event.id}>
-            <TableCell>{event.title}</TableCell>
-            <TableCell>{event.description}</TableCell>
+            <TableCell className="font-medium">{event.title}</TableCell>
+            <TableCell className="max-w-[200px] truncate">
+              {event.description}
+            </TableCell>
             <TableCell>{event.location}</TableCell>
             <TableCell>
               {format(new Date(event.startDatetime), "HH:mm dd.MM.yyyy")}
@@ -47,36 +49,48 @@ export const EventTable = ({
             <TableCell>
               <div className="flex flex-wrap gap-1">
                 {event.eventToTags
-                  ?.filter((tr) => tr.tag) // nur Relationen mit geladenem Tag
-                  .map((tr) => {
-                    const tag = tr.tag!; // nach Filter sicher
+                  ?.filter((tr) => tr.tag) // nur solche mit geladenem Tag
+                  .map((tagRelation) => {
+                    const tag = tagRelation.tag!;
                     return (
                       <span
                         key={tag.id}
-                        className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                        style={{ backgroundColor: tag.color, color: "white" }}
+                        className="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium max-w-[120px] truncate"
+                        style={{
+                          backgroundColor: tag.color,
+                          color: "white",
+                          border: `1px solid ${tag.color}`,
+                        }}
+                        title={tag.name}
                       >
                         {tag.name}
                       </span>
                     );
                   })}
+                {(!event.eventToTags || event.eventToTags.filter(tr => tr.tag).length === 0) && (
+                  <span className="text-xs text-muted-foreground">Keine Tags</span>
+                )}
               </div>
             </TableCell>
             <TableCell>
               <div className="flex flex-wrap gap-1">
                 {event.eventToParticipants
                   ?.filter((pr) => pr.participant)
-                  .map((pr) => {
-                    const p = pr.participant!;
+                  .map((participantRelation) => {
+                    const participant = participantRelation.participant!;
                     return (
                       <span
-                        key={p.id}
-                        className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800"
+                        key={participant.id}
+                        className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 text-xs font-medium text-gray-800 max-w-[120px] truncate"
+                        title={`${participant.name} (${participant.email})`}
                       >
-                        {p.name}
+                        {participant.name}
                       </span>
                     );
                   })}
+                {(!event.eventToParticipants || event.eventToParticipants.filter(pr => pr.participant).length === 0) && (
+                  <span className="text-xs text-muted-foreground">Keine Teilnehmer</span>
+                )}
               </div>
             </TableCell>
             <TableCell>

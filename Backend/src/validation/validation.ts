@@ -61,54 +61,18 @@ export const createEventZodSchema = createInsertSchema(event, {
       .optional(),
   })
 
-export const updateEventZodSchema = createInsertSchema(event, {
-  title: z.string().min(1).max(255),
-  description: z.string().min(1),
-  location: z.string().min(1).max(255),
-  imageUrl: z.string().url(),
-  startDatetime: z.coerce.date().optional(),   // beim Update optional
+const idRefSchema = z.object({ id: z.string().uuid() });
+
+export const updateEventZodSchema = z.object({
+  title: z.string().min(1).optional(),
+  description: z.string().optional(),
+  location: z.string().optional(),
+  imageUrl: z.string().url().optional(),
+  startDatetime: z.coerce.date().optional(),
   endDatetime: z.coerce.date().optional(),
-})
-  .pick({
-    title: true,
-    description: true,
-    location: true,
-    imageUrl: true,
-    startDatetime: true,
-    endDatetime: true,
-  })
-  .extend({
-    // Tags sind optional und können als Array von Objekten angegeben werden
-    // Jedes Tag-Objekt muss entweder eine ID (existierendes Tag) oder einen Namen (neues Tag) haben
-    tags: z
-      .array(
-        z
-          .object({
-            id: z.string().uuid().optional(),
-            name: z.string().min(1).max(255).optional(),
-            color: z.string().min(1).max(64).optional(),
-          })
-          .refine((data) => data.id ?? data.name, {
-            message: 'At least one of id or name must be provided',
-          }),
-      )
-      .optional(),
-    // Participants sind optional und können als Array von Objekten angegeben werden  
-    // Jedes Participant-Objekt muss entweder eine ID (existierender Participant) oder Email (neuer Participant) haben
-    participants: z
-      .array(
-        z
-          .object({
-            id: z.string().uuid().optional(),
-            email: z.string().email().max(255).optional(),
-            name: z.string().min(1).max(255).optional(),
-          })
-          .refine((data) => data.id ?? data.email, {
-            message: 'At least one of id or email must be provided for participant',
-          }),
-      )
-      .optional(),
-  });
+  tags: z.array(idRefSchema).optional(),         // vorhanden => ersetzen
+  participants: z.array(idRefSchema).optional(), // vorhanden => ersetzen
+});
 
 // Tag Schemas
 export const selectTagZodSchema = createSelectSchema(tag);

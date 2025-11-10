@@ -43,10 +43,10 @@ export class EventController {
 
     if (validatedData.tags) {
       for (const tag of validatedData.tags) {
-        if (tag.name) {
+        if (tag.id) {
           const existingTag = await this.tagRepository.getTagByNameOrId(
+            [tag.id],
             [],
-            [tag.name],
           );
 
           if (existingTag) {
@@ -61,10 +61,10 @@ export class EventController {
 
     if (validatedData.participants) {
       for (const participant of validatedData.participants) {
-        if (participant.email) {
+        if (participant.id) {
           const existingParticipant = await this.participantRepository.getParticipantByIdOrEmail(
+            [participant.id],
             [],
-            [participant.email],
           );
 
           if (existingParticipant) {
@@ -86,11 +86,9 @@ export class EventController {
   }
 
   async updateEvent(req: Request, res: Response): Promise<void> {
+    console.log('Updating event with data:', req.body);
     const { id } = req.params;
-    const validatedId = z
-      .string()
-      .uuid({ message: 'Invalid event id format' })
-      .parse(id);
+    const validatedId = z.string().uuid({ message: 'Invalid event id format' }).parse(id);
 
     const existingEvent = await this.eventRepository.getEventById(validatedId);
     if (!existingEvent) {
@@ -99,13 +97,44 @@ export class EventController {
     }
 
     const validatedData = updateEventZodSchema.parse(req.body);
+    console.log('Validated data for update:', validatedData);
 
-    const updatedEvent = await this.eventRepository.updateEvent(
-      validatedId,
-      validatedData,
-    );
+    const { tags, participants, ...eventProps } = validatedData as any;
 
-    res.send(updatedEvent);
+    await this.eventRepository.updateEvent(validatedId, eventProps);
+
+    // Tags ersetzen (falls Feld vorhanden)
+    if (tags !== undefined) {
+      const tagIds: string[] = [];
+      for (const t of tags) {
+        if (!t?.id) continue;
+        const existingTag = await this.tagRepository.getTagByNameOrId([t.id], []);
+        if (!existingTag) {
+          res.status(400).json({ errors: [`Tag not found: ${t.id}`] });
+          return;
+        }
+        tagIds.push(existingTag.id);
+      }
+      await this.eventRepository.replaceEventTags(validatedId, tagIds);
+    }
+
+    // Participants ersetzen (falls Feld vorhanden)
+    if (participants !== undefined) {
+      const participantIds: string[] = [];
+      for (const p of participants) {
+        if (!p?.id) continue;
+        const existingParticipant = await this.participantRepository.getParticipantByIdOrEmail([p.id], []);
+        if (!existingParticipant) {
+          res.status(400).json({ errors: [`Participant not found: ${p.id}`] });
+          return;
+        }
+        participantIds.push(existingParticipant.id);
+      }
+      await this.eventRepository.replaceEventParticipants(validatedId, participantIds);
+    }
+
+    const eventWithRelations = await this.eventRepository.getEventById(validatedId, true);
+    res.send(eventWithRelations);
   }
 
   async deleteEvent(req: Request, res: Response): Promise<void> {

@@ -5,7 +5,7 @@ const api = new DefaultApi();
 
 export type AppEvent = Event & {
   eventToTags?: { tag: { id: string; name: string; color: string } }[];
-  eventToParticipants?: { participant: { id: string; name: string; email: string } }[];
+  eventToParticipants?: { participant: { id: string; name: string } }[];
 };
 
 // Ergänzende Form-Typen mit ID-Arrays

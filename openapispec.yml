@@ -375,9 +375,6 @@ components:
           format: uuid
         name:
           type: string
-        email:
-          type: string
-          format: email
         createdAt:
           type: string
           format: date-time
@@ -387,7 +384,6 @@ components:
       required:
         - id
         - name
-        - email
         - createdAt
         - updatedAt
 
@@ -396,21 +392,14 @@ components:
       properties:
         name:
           type: string
-        email:
-          type: string
-          format: email
       required:
         - name
-        - email
 
     UpdateParticipantRequest:
       type: object
       properties:
         name:
           type: string
-        email:
-          type: string
-          format: email
 
     EventToTag:
       type: object
@@ -455,6 +444,3 @@ components:
           format: uuid
         name:
           type: string
-        email:
-          type: string
-          format: email

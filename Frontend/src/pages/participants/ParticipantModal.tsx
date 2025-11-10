@@ -15,7 +15,7 @@ import type { AppParticipant } from "@/adapter/api/useParticipants";
 
 export type ParticipantFormData = {
   name: string;
-  email: string;
+  // email: string;
 };
 
 export type ParticipantModalProps = {
@@ -27,7 +27,6 @@ export type ParticipantModalProps = {
 
 const formSchema = z.object({
   name: z.string().min(1, "Name ist erforderlich"),
-  email: z.string().email("Ungültige E-Mail-Adresse"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -42,7 +41,6 @@ export const ParticipantModal = ({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: initialValues?.name ?? "",
-      email: initialValues?.email ?? "",
     },
   });
 
@@ -68,13 +66,6 @@ export const ParticipantModal = ({
               name="name"
               label="Name"
               placeholder="Name des Teilnehmers"
-            />
-
-            <FormInput
-              name="email"
-              label="E-Mail"
-              type="email"
-              placeholder="email@beispiel.de"
             />
 
             <DialogFooter>

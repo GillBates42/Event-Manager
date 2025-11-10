@@ -22,10 +22,7 @@ export class ParticipantController {
       .uuid({ message: 'Invalid participant id format' })
       .parse(id);
 
-    const participant = await this.participantRepository.getParticipantByIdOrEmail(
-      [validatedId],
-      [],
-    );
+    const participant = await this.participantRepository.getParticipantById(validatedId);
 
     if (!participant) {
       res.status(404).json({ errors: ['Participant not found'] });
@@ -51,10 +48,7 @@ export class ParticipantController {
       .uuid({ message: 'Invalid participant id format' })
       .parse(id);
 
-    const existingParticipant = await this.participantRepository.getParticipantByIdOrEmail(
-      [validatedId],
-      [],
-    );
+    const existingParticipant = await this.participantRepository.getParticipantById(validatedId);
     if (!existingParticipant) {
       res.status(404).json({ errors: ['Participant not found'] });
       return;
@@ -76,10 +70,7 @@ export class ParticipantController {
       .uuid({ message: 'Invalid participant id format' })
       .parse(id);
 
-    const existingParticipant = await this.participantRepository.getParticipantByIdOrEmail(
-      [validatedId],
-      [],
-    );
+    const existingParticipant = await this.participantRepository.getParticipantById(validatedId);
     if (!existingParticipant) {
       res.status(404).json({ errors: ['Participant not found'] });
       return;

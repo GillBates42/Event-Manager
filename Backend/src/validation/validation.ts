@@ -36,11 +36,10 @@ export const createEventZodSchema = createInsertSchema(event, {
         z
           .object({
             id: z.string().uuid().optional(),
-            email: z.string().email().max(255).optional(),
             name: z.string().min(1).max(255).optional(),
           })
-          .refine((data) => data.id ?? data.email, {
-            message: 'At least one of id or email must be provided for participant',
+          .refine((data) => data.id ?? data.name, {
+            message: 'At least one of id or name must be provided for participant',
           }),
       )
       .optional(),
@@ -91,10 +90,8 @@ export const selectParticipantZodSchema = createSelectSchema(participant);
  */
 export const createParticipantZodSchema = createInsertSchema(participant, {
   name: z.string().min(1).max(255),
-  email: z.string().email().max(255),
 }).pick({
   name: true,
-  email: true,
 });
 
 /**
@@ -102,11 +99,9 @@ export const createParticipantZodSchema = createInsertSchema(participant, {
  */
 export const updateParticipantZodSchema = createInsertSchema(participant, {
   name: z.string().min(1).max(255).optional(),
-  email: z.string().email().max(255).optional(),
 })
   .pick({
     name: true,
-    email: true,
   })
 
 export type Event = z.infer<typeof selectEventZodSchema>;

@@ -62,9 +62,8 @@ export class EventController {
     if (validatedData.participants) {
       for (const participant of validatedData.participants) {
         if (participant.id) {
-          const existingParticipant = await this.participantRepository.getParticipantByIdOrEmail(
-            [participant.id],
-            [],
+          const existingParticipant = await this.participantRepository.getParticipantById(
+            participant.id,
           );
 
           if (existingParticipant) {
@@ -123,7 +122,7 @@ export class EventController {
       const participantIds: string[] = [];
       for (const p of participants) {
         if (!p?.id) continue;
-        const existingParticipant = await this.participantRepository.getParticipantByIdOrEmail([p.id], []);
+        const existingParticipant = await this.participantRepository.getParticipantById(p.id);
         if (!existingParticipant) {
           res.status(400).json({ errors: [`Participant not found: ${p.id}`] });
           return;

@@ -6,7 +6,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** |  | [optional] [default to undefined]
-**email** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -15,7 +14,6 @@ import { UpdateParticipantRequest } from './api';
 
 const instance: UpdateParticipantRequest = {
     name,
-    email,
 };
 ```
 

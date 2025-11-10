@@ -7,7 +7,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [optional] [default to undefined]
-**email** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -17,7 +16,6 @@ import { ParticipantInput } from './api';
 const instance: ParticipantInput = {
     id,
     name,
-    email,
 };
 ```
 

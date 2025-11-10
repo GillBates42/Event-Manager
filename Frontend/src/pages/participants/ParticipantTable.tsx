@@ -26,7 +26,6 @@ export const ParticipantTable = ({
       <TableHeader>
         <TableRow>
           <TableHead>Name</TableHead>
-          <TableHead>E-Mail</TableHead>
           <TableHead>Erstellt am</TableHead>
           <TableHead>Aktualisiert am</TableHead>
           <TableHead>Aktionen</TableHead>
@@ -36,7 +35,6 @@ export const ParticipantTable = ({
         {data.map((participant) => (
           <TableRow key={participant.id}>
             <TableCell className="font-medium">{participant.name}</TableCell>
-            <TableCell>{participant.email}</TableCell>
             <TableCell>
               {participant.createdAt ? new Date(participant.createdAt).toLocaleDateString('de-DE') : '-'}
             </TableCell>

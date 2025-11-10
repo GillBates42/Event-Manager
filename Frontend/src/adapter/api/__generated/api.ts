@@ -33,7 +33,6 @@ export interface CreateEventRequest {
 }
 export interface CreateParticipantRequest {
     'name': string;
-    'email': string;
 }
 export interface CreateTagRequest {
     'name': string;
@@ -63,14 +62,12 @@ export interface EventToTag {
 export interface Participant {
     'id': string;
     'name': string;
-    'email': string;
     'createdAt': string;
     'updatedAt': string;
 }
 export interface ParticipantInput {
     'id'?: string;
     'name'?: string;
-    'email'?: string;
 }
 export interface Tag {
     'id': string;
@@ -94,7 +91,6 @@ export interface UpdateEventRequest {
 }
 export interface UpdateParticipantRequest {
     'name'?: string;
-    'email'?: string;
 }
 export interface UpdateTagRequest {
     'name'?: string;

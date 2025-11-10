@@ -54,7 +54,7 @@ export const ParticipantsPage = () => {
       ) : (
         <ParticipantTable
           data={data ?? []}
-          onClickDeleteParticipant={(participant) => deleteParticipant(participant.id)}
+          onClickDeleteParticipant={(p) => deleteParticipant(p.id)}
           onClickUpdateParticipant={onClickUpdateParticipant}
         />
       )}

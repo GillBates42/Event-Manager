@@ -1,4 +1,4 @@
-import { eq, inArray, or } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 
 import { Database } from '../index';
 import { participant } from '../schema/participant.schema';
@@ -15,9 +15,9 @@ export class ParticipantRepository {
   }
 
   // Gibt einen spezifischen Participant anhand der ID zurück
-  async getParticipantByIdOrEmail(id: string[], email: string[]) {
+  async getParticipantById(id: string) {
     return this.database.query.participant.findFirst({
-      where: or(inArray(participant.id, id), inArray(participant.email, email)),
+      where: eq(participant.id, id),
     });
   }
 
@@ -26,7 +26,6 @@ export class ParticipantRepository {
     const [newParticipant] = await this.database
       .insert(participant)
       .values(data)
-      .onConflictDoNothing()
       .returning();
     return newParticipant;
   }

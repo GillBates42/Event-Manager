@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **title** | **string** |  | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **location** | **string** |  | [optional] [default to undefined]
-**imageUrl** | **string** |  | [optional] [default to undefined]
 **startDatetime** | **string** |  | [optional] [default to undefined]
 **tags** | [**Array&lt;TagInput&gt;**](TagInput.md) |  | [optional] [default to undefined]
 **participants** | [**Array&lt;ParticipantInput&gt;**](ParticipantInput.md) |  | [optional] [default to undefined]
@@ -22,7 +21,6 @@ const instance: UpdateEventRequest = {
     title,
     description,
     location,
-    imageUrl,
     startDatetime,
     tags,
     participants,

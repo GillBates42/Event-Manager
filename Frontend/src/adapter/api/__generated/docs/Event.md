@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **title** | **string** |  | [default to undefined]
 **description** | **string** |  | [default to undefined]
 **location** | **string** |  | [default to undefined]
-**imageUrl** | **string** |  | [default to undefined]
 **startDatetime** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
@@ -26,7 +25,6 @@ const instance: Event = {
     title,
     description,
     location,
-    imageUrl,
     startDatetime,
     createdAt,
     updatedAt,

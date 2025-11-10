@@ -23,9 +23,8 @@ export type EventFormData = {
   description: string;
   location: string;
   startDatetime: string;
-  imageUrl?: string;
-  tagIds: string[]; // Neu: Ausgewählte Tag-IDs
-  participantIds: string[]; // Neu: Ausgewählte Participant-IDs
+  tagIds: string[];
+  participantIds: string[];
 };
 
 export type EventModalProps = {
@@ -40,7 +39,6 @@ const formSchema = z.object({
   description: z.string().min(1, "Beschreibung ist erforderlich"),
   location: z.string().min(1, "Ort ist erforderlich"),
   startDatetime: z.string().min(1, "Startdatum ist erforderlich"),
-  imageUrl: z.string().url().optional().or(z.literal('')),
   tagIds: z.array(z.string()).default([]),
   participantIds: z.array(z.string()).default([]),
 });
@@ -53,7 +51,6 @@ export const EventModal = ({
   onSubmit,
   initialValues,
 }: EventModalProps) => {
-  // Tags und Participants laden
   const { data: tags = [] } = useTags();
   const { data: participants = [] } = useParticipants();
 
@@ -64,7 +61,6 @@ export const EventModal = ({
       description: initialValues?.description ?? "",
       location: initialValues?.location ?? "",
       startDatetime: initialValues?.startDatetime ? new Date(initialValues.startDatetime).toISOString().slice(0, 16) : "",
-      imageUrl: initialValues?.imageUrl ?? "",
       tagIds: initialValues?.eventToTags?.map(et => et.tag?.id).filter(Boolean) as string[] ?? [],
       participantIds: initialValues?.eventToParticipants?.map(ep => ep.participant?.id).filter(Boolean) as string[] ?? [],
     },
@@ -86,136 +82,73 @@ export const EventModal = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {initialValues ? "Event bearbeiten" : "Event erstellen"}
-          </DialogTitle>
+          <DialogTitle>{initialValues ? "Event bearbeiten" : "Neues Event"}</DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(handleSubmit)}
-            className="space-y-6"
-          >
-            <div className="grid grid-cols-1 gap-4">
-              <FormInput
-                name="title"
-                label="Titel"
-                placeholder="Titel eingeben"
-              />
-
-              <FormTextarea
-                name="description"
-                label="Beschreibung"
-                placeholder="Beschreibung eingeben"
-                rows={3}
-              />
-
-              <FormInput
-                name="location"
-                label="Ort"
-                placeholder="Ort eingeben"
-              />
-
+          <form onSubmit={form.handleSubmit(handleSubmit)}>
+            <div className="space-y-4">
+              <FormInput name="title" label="Titel" placeholder="Titel des Events" />
+              <FormTextarea name="description" label="Beschreibung" placeholder="Beschreibung des Events" />
               <div className="grid grid-cols-2 gap-4">
-                <FormInput
-                  name="startDatetime"
-                  label="Startdatum"
-                  type="datetime-local"
-                />
+                <FormInput name="location" label="Ort" placeholder="Ort des Events" />
+                <FormInput name="startDatetime" label="Startdatum" type="datetime-local" />
               </div>
 
-              <FormInput
-                name="imageUrl"
-                label="Bild-URL"
-                placeholder="https://example.com/image.jpg"
-              />
-            </div>
-
-            {/* Tags Auswahl */}
-            <div className="space-y-3">
-              <Label>Tags</Label>
-              <div className="grid grid-cols-2 gap-2 max-h-32 overflow-y-auto p-2 border rounded-md">
-                {tags.map((tag) => (
-                  <div key={tag.id} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={`tag-${tag.id}`}
-                      checked={(form.watch("tagIds") ?? []).includes(tag.id)}
-                      onCheckedChange={(checked) => {
-                        const currentTagIds = form.getValues("tagIds") ?? [];
-                        if (checked) {
-                          form.setValue("tagIds", [...currentTagIds, tag.id]);
-                        } else {
-                          form.setValue(
-                            "tagIds",
-                            currentTagIds.filter((id) => id !== tag.id)
-                          );
-                        }
-                      }}
-                    />
-                    <label
-                      htmlFor={`tag-${tag.id}`}
-                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-2"
-                    >
-                      <div
-                        className="w-3 h-3 rounded-full"
-                        style={{ backgroundColor: tag.color }}
+              {/* Tags Auswahl */}
+              <div className="space-y-3">
+                <Label>Tags</Label>
+                <div className="grid grid-cols-2 gap-2 max-h-32 overflow-y-auto p-2 border rounded-md">
+                  {tags.map((tag) => (
+                    <div key={tag.id} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`tag-${tag.id}`}
+                        checked={(form.watch("tagIds") ?? []).includes(tag.id)}
+                        onCheckedChange={(checked) => {
+                          const currentTagIds = form.getValues("tagIds") ?? [];
+                          if (checked) {
+                            form.setValue("tagIds", [...currentTagIds, tag.id]);
+                          } else {
+                            form.setValue("tagIds", currentTagIds.filter(id => id !== tag.id));
+                          }
+                        }}
                       />
-                      {tag.name}
-                    </label>
-                  </div>
-                ))}
+                      <Label htmlFor={`tag-${tag.id}`}>{tag.name}</Label>
+                    </div>
+                  ))}
+                </div>
               </div>
-              {tags.length === 0 && (
-                <p className="text-sm text-muted-foreground">
-                  Keine Tags verfügbar. Erstelle zuerst Tags.
-                </p>
-              )}
-            </div>
 
-            {/* Participants Auswahl */}
-            <div className="space-y-3">
-              <Label>Teilnehmer</Label>
-              <div className="grid grid-cols-1 gap-2 max-h-32 overflow-y-auto p-2 border rounded-md">
-                {participants.map((participant) => (
-                  <div key={participant.id} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={`participant-${participant.id}`}
-                      checked={(form.watch("participantIds") ?? []).includes(participant.id)}
-                      onCheckedChange={(checked) => {
-                        const currentParticipantIds = form.getValues("participantIds") ?? [];
-                        if (checked) {
-                          form.setValue("participantIds", [...currentParticipantIds, participant.id]);
-                        } else {
+              {/* Participants Auswahl */}
+              <div className="space-y-3">
+                <Label>Teilnehmer</Label>
+                <div className="grid grid-cols-2 gap-2 max-h-32 overflow-y-auto p-2 border rounded-md">
+                  {participants.map((p) => (
+                    <div key={p.id} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`participant-${p.id}`}
+                        checked={(form.watch("participantIds") ?? []).includes(p.id)}
+                        onCheckedChange={(checked) => {
+                          const current = form.getValues("participantIds") ?? [];
                           form.setValue(
                             "participantIds",
-                            currentParticipantIds.filter((id) => id !== participant.id)
+                            checked ? [...current, p.id] : current.filter(id => id !== p.id)
                           );
-                        }
-                      }}
-                    />
-                    <label
-                      htmlFor={`participant-${participant.id}`}
-                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                    >
-                      {participant.name} ({participant.email})
-                    </label>
-                  </div>
-                ))}
+                        }}
+                      />
+                      <Label htmlFor={`participant-${p.id}`}>{p.name}</Label>
+                    </div>
+                  ))}
+                </div>
               </div>
-              {participants.length === 0 && (
-                <p className="text-sm text-muted-foreground">
-                  Keine Teilnehmer verfügbar. Erstelle zuerst Teilnehmer.
-                </p>
-              )}
             </div>
 
-            <DialogFooter>
-              <Button type="submit">
-                {initialValues ? "Event bearbeiten" : "Event erstellen"}
-              </Button>
+            <DialogFooter className="mt-6">
+              <Button type="button" variant="secondary" onClick={onClose}>Abbrechen</Button>
+              <Button type="submit">{initialValues ? "Speichern" : "Erstellen"}</Button>
             </DialogFooter>
           </form>
         </Form>

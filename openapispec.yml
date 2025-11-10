@@ -223,8 +223,6 @@ components:
           type: string
         location:
           type: string
-        imageUrl:
-          type: string
         startDatetime:
           type: string
           format: date-time
@@ -247,7 +245,6 @@ components:
         - title
         - description
         - location
-        - imageUrl
         - startDatetime
         - createdAt
         - updatedAt
@@ -260,8 +257,6 @@ components:
         description:
           type: string
         location:
-          type: string
-        imageUrl:
           type: string
         startDatetime:
           type: string
@@ -278,7 +273,6 @@ components:
         - title
         - description
         - location
-        - imageUrl
         - startDatetime
 
     UpdateEventRequest:
@@ -289,8 +283,6 @@ components:
         description:
           type: string
         location:
-          type: string
-        imageUrl:
           type: string
         startDatetime:
           type: string

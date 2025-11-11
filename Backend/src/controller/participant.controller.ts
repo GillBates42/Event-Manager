@@ -34,7 +34,7 @@ export class ParticipantController {
 
   async createParticipant(req: Request, res: Response): Promise<void> {
     const validatedData = createParticipantZodSchema.parse(req.body);
-
+    console.log('Validated Data:', validatedData);
     const createdParticipant = await this.participantRepository.createParticipant(
       validatedData,
     );

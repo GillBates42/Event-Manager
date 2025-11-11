@@ -30,7 +30,6 @@ CREATE TABLE IF NOT EXISTS "tags" (
   "updated_at" timestamp DEFAULT now() NOT NULL
 );
 
-CREATE UNIQUE INDEX IF NOT EXISTS "participants_email_unique" ON "participants" USING btree ("email");
 CREATE UNIQUE INDEX IF NOT EXISTS "tags_name_unique" ON "tags" USING btree ("name");
 
 CREATE TABLE IF NOT EXISTS "event_participants" (

@@ -39,6 +39,8 @@ export const EventTable = ({
         <TableHeader>
           <TableRow>
             <TableHead>Titel</TableHead>
+            <TableHead>Erstellt am</TableHead>
+            <TableHead>Aktualisiert am</TableHead>
             <TableHead className="w-[180px]">Aktionen</TableHead>
           </TableRow>
         </TableHeader>
@@ -49,6 +51,12 @@ export const EventTable = ({
               <Fragment key={event.id}>
                 <TableRow>
                   <TableCell className="font-medium">{event.title}</TableCell>
+                  <TableCell>
+                    {event.createdAt ? new Date(event.createdAt).toLocaleDateString('de-DE') : '-'}
+                  </TableCell>
+                  <TableCell>
+                    {event.updatedAt ? new Date(event.updatedAt).toLocaleDateString('de-DE') : '-'}
+                  </TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-2">
                       <Button

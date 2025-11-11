@@ -56,7 +56,7 @@ export const TagsPage = () => {
           onSubmit={tagToBeUpdated ? onUpdateTag : onCreateTag}
         />
       )}
-      <Button onClick={() => setDialogIsOpen(true)}>New Tag</Button>
+      <Button onClick={() => setDialogIsOpen(true)}>Neuer Tag erstellen</Button>
       {isLoading ? (
         <div>Loading...</div>
       ) : (

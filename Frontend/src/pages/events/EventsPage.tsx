@@ -70,7 +70,7 @@ export const EventsPage = () => {
           setDialogIsOpen(true);
         }}
       >
-        New Event
+        Neues Event erstellen
       </Button>
       {isLoading ? (
         <div>Loading...</div>

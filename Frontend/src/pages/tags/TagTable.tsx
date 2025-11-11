@@ -30,6 +30,7 @@ export const TagTable = ({
           <TableHead>Name</TableHead>
           <TableHead>Farbe</TableHead>
           <TableHead>Erstellt am</TableHead>
+          <TableHead>Aktualisiert am</TableHead>
           <TableHead>Aktionen</TableHead>
         </TableRow>
       </TableHeader>
@@ -49,6 +50,9 @@ export const TagTable = ({
             </TableCell>
             <TableCell>
               {tag.createdAt ? new Date(tag.createdAt).toLocaleDateString('de-DE') : '-'}
+            </TableCell>
+            <TableCell>
+              {tag.updatedAt ? new Date(tag.updatedAt).toLocaleDateString('de-DE') : '-'}
             </TableCell>
             <TableCell>
               <div className="flex space-x-2">

@@ -13,6 +13,7 @@ export type EventFilterState = {
   dateTo?: string;   // ISO date (yyyy-MM-dd)
   tagIds?: string[];
   participantIds?: string[];
+  onlyHolidays?: boolean;
 };
 
 type Props = {
@@ -23,7 +24,7 @@ type Props = {
 };
 
 export function EventFilters({ value, onChange, tags, participants }: Props) {
-  const { title, location, dateFrom, dateTo, tagIds = [], participantIds = [] } = value;
+  const { title, location, dateFrom, dateTo, tagIds = [], participantIds = [], onlyHolidays = false } = value;
 
   const sortedTags = useMemo(() => [...(tags ?? [])].sort((a, b) => a.name.localeCompare(b.name)), [tags]);
   const sortedParticipants = useMemo(
@@ -38,7 +39,7 @@ export function EventFilters({ value, onChange, tags, participants }: Props) {
   };
 
   const onClear = () => {
-    onChange({ title: "", location: "", dateFrom: "", dateTo: "", tagIds: [], participantIds: [] });
+    onChange({ title: "", location: "", dateFrom: "", dateTo: "", tagIds: [], participantIds: [], onlyHolidays: false });
   };
 
   return (
@@ -127,6 +128,10 @@ export function EventFilters({ value, onChange, tags, participants }: Props) {
       </div>
 
       <div className="flex items-center gap-2">
+        <label className="flex items-center gap-2 text-sm">
+          <Checkbox checked={onlyHolidays} onCheckedChange={() => onChange({ ...value, onlyHolidays: !onlyHolidays })} />
+          Nur Termine an Feiertagen anzeigen
+        </label>
         <Button variant="secondary" onClick={onClear}>Zurücksetzen</Button>
       </div>
     </div>

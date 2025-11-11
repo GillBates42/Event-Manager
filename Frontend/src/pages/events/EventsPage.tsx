@@ -19,7 +19,7 @@ export const EventsPage = () => {
   const [dialogIsOpen, setDialogIsOpen] = useState(false);
   const [eventToBeUpdated, setEventToBeUpdated] = useState<AppEvent | null>(null);
 
-  const { data, isLoading } = useEvents();
+  const { data, isLoading } = useEvents({ withHolidays: true });
   const { mutate: createEvent } = useCreateEvent();
   const { mutate: deleteEvent } = useDeleteEvent();
   const { mutate: updateEvent } = useUpdateEvent();
@@ -36,9 +36,10 @@ export const EventsPage = () => {
     const dateTo = searchParams.get("dateTo") ?? "";
     const tagsParam = searchParams.get("tags") ?? ""; // comma-separated
     const participantsParam = searchParams.get("participants") ?? ""; // comma-separated
+    const onlyHolidays = searchParams.get("onlyHolidays") === "true";
     const tagIds = tagsParam ? tagsParam.split(",").filter(Boolean) : [];
     const participantIds = participantsParam ? participantsParam.split(",").filter(Boolean) : [];
-    return { title, location, dateFrom, dateTo, tagIds, participantIds };
+    return { title, location, dateFrom, dateTo, tagIds, participantIds, onlyHolidays };
   };
 
   const [filters, setFilters] = useState<EventFilterState>(() => parseParamsToState());
@@ -52,6 +53,7 @@ export const EventsPage = () => {
     if (filters.dateTo) params.set("dateTo", filters.dateTo);
     if (filters.tagIds && filters.tagIds.length > 0) params.set("tags", filters.tagIds.join(","));
     if (filters.participantIds && filters.participantIds.length > 0) params.set("participants", filters.participantIds.join(","));
+    if (filters.onlyHolidays) params.set("onlyHolidays", "true");
     setSearchParams(params, { replace: true });
   }, [filters, setSearchParams]);
 
@@ -113,6 +115,10 @@ export const EventsPage = () => {
         const d = new Date(ev.startDatetime);
         if (fromDate && d < fromDate) return false;
         if (toDate && d > toDate) return false;
+      }
+      // Holiday filter
+      if (filters.onlyHolidays) {
+        if (!ev.holidayInfo?.isHoliday) return false;
       }
       // Tags (must contain all selected)
       if (requiredTagIds.size > 0) {

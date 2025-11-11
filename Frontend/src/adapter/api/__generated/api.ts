@@ -48,6 +48,7 @@ export interface Event {
     'updatedAt': string;
     'eventToTags'?: Array<EventToTag>;
     'eventToParticipants'?: Array<EventToParticipant>;
+    'holidayInfo'?: HolidayInfo;
 }
 export interface EventToParticipant {
     'eventId'?: string;
@@ -58,6 +59,10 @@ export interface EventToTag {
     'eventId'?: string;
     'tagId'?: string;
     'tag'?: Tag;
+}
+export interface HolidayInfo {
+    'isHoliday'?: boolean;
+    'name'?: string;
 }
 export interface Participant {
     'id': string;
@@ -208,10 +213,11 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Get all events
          * @param {boolean} [withRelations] Whether to include tags and participants
+         * @param {boolean} [withHolidays] Whether to include holiday information for the event start date (country configured server-side)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEvents: async (withRelations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getEvents: async (withRelations?: boolean, withHolidays?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/events`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -226,6 +232,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             if (withRelations !== undefined) {
                 localVarQueryParameter['withRelations'] = withRelations;
+            }
+
+            if (withHolidays !== undefined) {
+                localVarQueryParameter['withHolidays'] = withHolidays;
             }
 
 
@@ -674,11 +684,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get all events
          * @param {boolean} [withRelations] Whether to include tags and participants
+         * @param {boolean} [withHolidays] Whether to include holiday information for the event start date (country configured server-side)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getEvents(withRelations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Event>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvents(withRelations, options);
+        async getEvents(withRelations?: boolean, withHolidays?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Event>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvents(withRelations, withHolidays, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.getEvents']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -871,11 +882,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * 
          * @summary Get all events
          * @param {boolean} [withRelations] Whether to include tags and participants
+         * @param {boolean} [withHolidays] Whether to include holiday information for the event start date (country configured server-side)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEvents(withRelations?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<Array<Event>> {
-            return localVarFp.getEvents(withRelations, options).then((request) => request(axios, basePath));
+        getEvents(withRelations?: boolean, withHolidays?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<Array<Event>> {
+            return localVarFp.getEvents(withRelations, withHolidays, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1033,11 +1045,12 @@ export class DefaultApi extends BaseAPI {
      * 
      * @summary Get all events
      * @param {boolean} [withRelations] Whether to include tags and participants
+     * @param {boolean} [withHolidays] Whether to include holiday information for the event start date (country configured server-side)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getEvents(withRelations?: boolean, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).getEvents(withRelations, options).then((request) => request(this.axios, this.basePath));
+    public getEvents(withRelations?: boolean, withHolidays?: boolean, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getEvents(withRelations, withHolidays, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

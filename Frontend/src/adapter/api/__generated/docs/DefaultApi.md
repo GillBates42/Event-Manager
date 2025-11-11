@@ -186,9 +186,11 @@ const configuration = new Configuration();
 const apiInstance = new DefaultApi(configuration);
 
 let withRelations: boolean; //Whether to include tags and participants (optional) (default to true)
+let withHolidays: boolean; //Whether to include holiday information for the event start date (country configured server-side) (optional) (default to false)
 
 const { status, data } = await apiInstance.getEvents(
-    withRelations
+    withRelations,
+    withHolidays
 );
 ```
 
@@ -197,6 +199,7 @@ const { status, data } = await apiInstance.getEvents(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **withRelations** | [**boolean**] | Whether to include tags and participants | (optional) defaults to true|
+| **withHolidays** | [**boolean**] | Whether to include holiday information for the event start date (country configured server-side) | (optional) defaults to false|
 
 
 ### Return type

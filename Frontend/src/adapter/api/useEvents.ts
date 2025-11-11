@@ -1,11 +1,14 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { DefaultApi, Event, CreateEventRequest, UpdateEventRequest } from "./__generated";
+import axios from "axios";
 
 const api = new DefaultApi();
 
+export type HolidayInfo = { isHoliday: boolean; name?: string };
 export type AppEvent = Event & {
   eventToTags?: { tag: { id: string; name: string; color: string } }[];
   eventToParticipants?: { participant: { id: string; name: string } }[];
+  holidayInfo?: HolidayInfo;
 };
 
 // Ergänzende Form-Typen mit ID-Arrays
@@ -19,13 +22,30 @@ type UpdateEventFormData = Omit<UpdateEventRequest, "tags" | "participants"> & {
   participantIds?: string[];
 };
 
-export const useEvents = () => {
-  return useQuery({
-    queryKey: ["events"],
+export const useEvents = (opts?: { withHolidays?: boolean }) => {
+  const withHolidays = opts?.withHolidays ?? false;
+  return useQuery<AppEvent[]>({
+    queryKey: ["events", { withHolidays }],
     queryFn: async () => {
-      const response = await api.getEvents();
-      return response.data as AppEvent[];
+      try {
+        if (withHolidays) {
+          // Use explicit backend base URL so request doesn't go to Vite dev server
+          const BACKEND_BASE = "http://localhost:3000/api"; // keep in sync with generated client
+          const res = await axios.get(`${BACKEND_BASE}/events`, {
+            params: { withHolidays: true, withRelations: true },
+          });
+          return res.data as AppEvent[];
+        }
+        const response = await api.getEvents();
+        return response.data as AppEvent[];
+      } catch (e) {
+        console.error("Failed to load events", e);
+        return [];
+      }
     },
+    // Avoid flicker by keeping previous data while refetching
+  // TanStack v5 replaced keepPreviousData with placeholderData pattern; fallback: remove unsupported flag
+  staleTime: 30_000,
   });
 };
 

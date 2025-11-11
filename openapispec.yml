@@ -16,6 +16,11 @@ paths:
             type: boolean
             default: true
           description: Whether to include tags and participants
+        - in: query
+          name: withHolidays
+          schema:
+            type: boolean
+            default: false
       responses:
         "200":
           description: OK
@@ -269,6 +274,8 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/EventToParticipant"
+        holidayInfo:
+          $ref: "#/components/schemas/HolidayInfo"
       required:
         - id
         - title
@@ -442,5 +449,12 @@ components:
         id:
           type: string
           format: uuid
+        name:
+          type: string
+    HolidayInfo:
+      type: object
+      properties:
+        isHoliday:
+          type: boolean
         name:
           type: string

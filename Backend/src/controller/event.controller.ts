@@ -9,12 +9,14 @@ import {
   createEventZodSchema,
   updateEventZodSchema,
 } from '../validation/validation';
+import { HolidayService } from '../services/holiday.service';
 
 export class EventController {
   constructor(
     private readonly eventRepository: EventRepository,
     private readonly tagRepository: TagRepository,
     private readonly participantRepository: ParticipantRepository,
+    private readonly holidayService: HolidayService,
   ) {}
 
   async getAllEvents(req: Request, res: Response): Promise<void> {
@@ -25,8 +27,31 @@ export class EventController {
         req.query['withRelations'] === 'true' ||
           req.query['withRelations'] === undefined,
       );
+    const withHolidays = z
+      .boolean()
+      .default(false)
+      .parse(req.query['withHolidays'] === 'true');
 
     const events = await this.eventRepository.getAllEvents(withRelations);
+
+    if (withHolidays) {
+      // Enrich each event with holidayInfo (non-persistent, computed on demand)
+      for (const ev of events) {
+        try {
+          // startDatetime might be a string or Date depending on ORM mapping
+          const iso = typeof ev.startDatetime === 'string' ? ev.startDatetime : (ev.startDatetime instanceof Date ? ev.startDatetime.toISOString() : undefined);
+          const info = await this.holidayService.getHolidayInfo(iso);
+          if (info) {
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore augment response shape dynamically
+            ev.holidayInfo = info;
+          }
+        } catch (e) {
+          // Fail silently – do not block event listing
+        }
+      }
+    }
+
     res.send(events);
   }
 

@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **updatedAt** | **string** |  | [default to undefined]
 **eventToTags** | [**Array&lt;EventToTag&gt;**](EventToTag.md) |  | [optional] [default to undefined]
 **eventToParticipants** | [**Array&lt;EventToParticipant&gt;**](EventToParticipant.md) |  | [optional] [default to undefined]
+**holidayInfo** | [**HolidayInfo**](HolidayInfo.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -30,6 +31,7 @@ const instance: Event = {
     updatedAt,
     eventToTags,
     eventToParticipants,
+    holidayInfo,
 };
 ```
 

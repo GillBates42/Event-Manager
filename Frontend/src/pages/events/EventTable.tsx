@@ -67,6 +67,14 @@ export const EventTable = ({
                       >
                         {isExpanded ? "Schließen" : "Details"}
                       </Button>
+                          {event.holidayInfo && (
+                            <span
+                              className={`inline-flex items-center rounded px-2 py-1 text-xs font-medium border ${event.holidayInfo.isHoliday ? 'bg-red-600 text-white border-red-600' : 'bg-gray-200 text-gray-800 border-gray-300'}`}
+                              title={event.holidayInfo.isHoliday ? `Feiertag: ${event.holidayInfo.name}` : 'Kein Feiertag'}
+                            >
+                              {event.holidayInfo.isHoliday ? (event.holidayInfo.name ?? 'Feiertag') : 'Kein Feiertag'}
+                            </span>
+                          )}
                       {onClickUpdateEvent && (
                         <Button
                           variant="ghost"
@@ -106,6 +114,16 @@ export const EventTable = ({
                           <span className="font-semibold">Startdatum:</span>{" "}
                           {event.startDatetime ? format(new Date(event.startDatetime), "HH:mm dd.MM.yyyy") : <span className="text-muted-foreground">Unbekannt</span>}
                         </div>
+                        {event.holidayInfo && (
+                          <div>
+                            <span className="font-semibold">Feiertag:</span>{" "}
+                            {event.holidayInfo.isHoliday ? (
+                              <span className="text-red-600 font-medium">{event.holidayInfo.name ?? 'Feiertag'}</span>
+                            ) : (
+                              <span className="text-muted-foreground">Nein</span>
+                            )}
+                          </div>
+                        )}
                         <div>
                           <span className="font-semibold">Tags:</span>
                           <div className="mt-1 flex flex-wrap gap-1">

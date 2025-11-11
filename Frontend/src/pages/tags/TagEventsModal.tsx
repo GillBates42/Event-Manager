@@ -23,8 +23,6 @@ export function TagEventsModal({ tag, open, onOpenChange }: Props) {
         {!loading && !error && (
           <EventTable
             data={events ?? []}
-            onClickDeleteEvent={() => { /* optional: aus Modal nicht löschbar */ }}
-            onClickUpdateEvent={() => { /* optional: aus Modal nicht editierbar */ }}
           />
         )}
       </DialogContent>

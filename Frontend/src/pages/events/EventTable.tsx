@@ -14,8 +14,8 @@ import { useState, Fragment } from "react";
 
 export type EventTableProps = {
   data: AppEvent[];
-  onClickDeleteEvent: (event: AppEvent) => void;
-  onClickUpdateEvent: (event: AppEvent) => void;
+  onClickDeleteEvent?: (event: AppEvent) => void;
+  onClickUpdateEvent?: (event: AppEvent) => void;
 };
 
 export const EventTable = ({
@@ -59,22 +59,26 @@ export const EventTable = ({
                       >
                         {isExpanded ? "Schließen" : "Details"}
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => onClickUpdateEvent(event)}
-                        aria-label="Event bearbeiten"
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => onClickDeleteEvent(event)}
-                        aria-label="Event löschen"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      {onClickUpdateEvent && (
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => onClickUpdateEvent(event)}
+                          aria-label="Event bearbeiten"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                      )}
+                      {onClickDeleteEvent && (
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => onClickDeleteEvent(event)}
+                          aria-label="Event löschen"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>

@@ -14,12 +14,14 @@ export type ParticipantTableProps = {
   data: AppParticipant[];
   onClickDeleteParticipant: (participant: AppParticipant) => void;
   onClickUpdateParticipant: (participant: AppParticipant) => void;
+  onClickShowDetails?: (participant: AppParticipant) => void;
 };
 
 export const ParticipantTable = ({
   data,
   onClickDeleteParticipant,
   onClickUpdateParticipant,
+  onClickShowDetails,
 }: ParticipantTableProps) => {
   return (
     <Table>
@@ -42,7 +44,17 @@ export const ParticipantTable = ({
               {participant.updatedAt ? new Date(participant.updatedAt).toLocaleDateString('de-DE') : '-'}
             </TableCell>
             <TableCell>
-              <div className="flex space-x-2">
+              <div className="flex flex-wrap gap-2">
+                {onClickShowDetails && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => onClickShowDetails(participant)}
+                    aria-label="Teilnehmer-Details anzeigen"
+                  >
+                    Details
+                  </Button>
+                )}
                 <Button
                   variant="ghost"
                   size="icon"

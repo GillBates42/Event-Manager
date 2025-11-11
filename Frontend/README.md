@@ -1,3 +1,24 @@
+# Frontend
+
+## Event-Filter auf der Events-Seite
+
+Die Seite `/events` unterstützt kombinierbare Filter. Die Filter werden im UI verwaltet und zusätzlich in der URL als Query-Parameter gespiegelt, sodass der Zustand teilbar und über die Browser-Historie navigierbar ist.
+
+Unterstützte Parameter:
+
+- `title`: Textsuche im Event-Titel (case-insensitive)
+- `location`: Textsuche im Ort (case-insensitive)
+- `dateFrom`: Startdatum (Format `yyyy-MM-dd`), inkl. Tagesbeginn
+- `dateTo`: Enddatum (Format `yyyy-MM-dd`), inkl. Tagesende
+- `tags`: Kommagetrennte Tag-IDs (Event muss alle ausgewählten Tags enthalten)
+- `participants`: Kommagetrennte Teilnehmer-IDs (Event muss alle ausgewählten Teilnehmer enthalten)
+
+Kombination: Alle aktiven Kriterien werden mit UND verknüpft.
+
+Beispiel: `/events?title=meetup&dateFrom=2025-01-01&dateTo=2025-12-31&tags=abc,def`
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

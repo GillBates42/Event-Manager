@@ -15,23 +15,6 @@ export class ParticipantController {
     res.send(participants);
   }
 
-  async getParticipantById(req: Request, res: Response): Promise<void> {
-    const { id } = req.params;
-    const validatedId = z
-      .string()
-      .uuid({ message: 'Invalid participant id format' })
-      .parse(id);
-
-    const participant = await this.participantRepository.getParticipantById(validatedId);
-
-    if (!participant) {
-      res.status(404).json({ errors: ['Participant not found'] });
-      return;
-    }
-
-    res.send(participant);
-  }
-
   async createParticipant(req: Request, res: Response): Promise<void> {
     const validatedData = createParticipantZodSchema.parse(req.body);
     console.log('Validated Data:', validatedData);

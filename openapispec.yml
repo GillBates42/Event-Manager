@@ -113,16 +113,6 @@ paths:
         name: id
         in: path
         required: true
-    get:
-      summary: Get tag by ID
-      operationId: get-tags-id
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Tag"
     put:
       summary: Update tag
       operationId: put-tags-id
@@ -211,16 +201,6 @@ paths:
         name: id
         in: path
         required: true
-    get:
-      summary: Get participant by ID
-      operationId: get-participants-id
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Participant"
     put:
       summary: Update participant
       operationId: put-participants-id

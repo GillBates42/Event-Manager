@@ -49,10 +49,6 @@ export class Routes {
       this.tagController.getAllTags.bind(this.tagController),
     );
     this.router.get(
-      '/tags/:id',
-      this.tagController.getTagById.bind(this.tagController),
-    );
-    this.router.get(
       '/tags/:id/events',
       this.tagController.getEventsForTag.bind(this.tagController),
     );
@@ -73,10 +69,6 @@ export class Routes {
     this.router.get(
       '/participants',
       this.participantController.getAllParticipants.bind(this.participantController),
-    );
-    this.router.get(
-      '/participants/:id',
-      this.participantController.getParticipantById.bind(this.participantController),
     );
     this.router.post(
       '/participants',

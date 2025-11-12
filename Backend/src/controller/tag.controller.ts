@@ -19,23 +19,6 @@ export class TagController {
     res.send(tags);
   }
 
-  async getTagById(req: Request, res: Response): Promise<void> {
-    const { id } = req.params;
-    const validatedId = z
-      .string()
-      .uuid({ message: 'Invalid tag id format' })
-      .parse(id);
-
-    const tag = await this.tagRepository.getTagByNameOrId([validatedId], []);
-
-    if (!tag) {
-      res.status(404).json({ errors: ['Tag not found'] });
-      return;
-    }
-
-    res.send(tag);
-  }
-
   async createTag(req: Request, res: Response): Promise<void> {
     console.log('Creating tag with data:', req.body);
     const validatedData = createTagZodSchema.parse(req.body);

@@ -1,9 +1,9 @@
-import { Router } from 'express';
+import { Router } from "express";
 
-import { EventController } from '../controller/event.controller';
-import { HealthController } from '../controller/health.controller';
-import { TagController } from '../controller/tag.controller';
-import { ParticipantController } from '../controller/participant.controller';
+import { EventController } from "../controller/event.controller";
+import { HealthController } from "../controller/health.controller";
+import { TagController } from "../controller/tag.controller";
+import { ParticipantController } from "../controller/participant.controller";
 
 export class Routes {
   private router: Router;
@@ -21,66 +21,74 @@ export class Routes {
   private initializeRoutes(): void {
     // Health routes
     this.router.get(
-      '/health',
+      "/health",
       this.healthController.getHealthStatus.bind(this.healthController),
     );
 
     // Event routes
     this.router.get(
-      '/events',
+      "/events",
       this.eventController.getAllEvents.bind(this.eventController),
     );
     this.router.post(
-      '/events',
+      "/events",
       this.eventController.createEvent.bind(this.eventController),
     );
     this.router.put(
-      '/events/:id',
+      "/events/:id",
       this.eventController.updateEvent.bind(this.eventController),
     );
     this.router.delete(
-      '/events/:id',
+      "/events/:id",
       this.eventController.deleteEvent.bind(this.eventController),
     );
 
     // Tag routes
     this.router.get(
-      '/tags',
+      "/tags",
       this.tagController.getAllTags.bind(this.tagController),
     );
     this.router.get(
-      '/tags/:id/events',
+      "/tags/:id/events",
       this.tagController.getEventsForTag.bind(this.tagController),
     );
     this.router.post(
-      '/tags',
+      "/tags",
       this.tagController.createTag.bind(this.tagController),
     );
     this.router.put(
-      '/tags/:id',
+      "/tags/:id",
       this.tagController.updateTag.bind(this.tagController),
     );
     this.router.delete(
-      '/tags/:id',
+      "/tags/:id",
       this.tagController.deleteTag.bind(this.tagController),
     );
 
     // Participant routes
     this.router.get(
-      '/participants',
-      this.participantController.getAllParticipants.bind(this.participantController),
+      "/participants",
+      this.participantController.getAllParticipants.bind(
+        this.participantController,
+      ),
     );
     this.router.post(
-      '/participants',
-      this.participantController.createParticipant.bind(this.participantController),
+      "/participants",
+      this.participantController.createParticipant.bind(
+        this.participantController,
+      ),
     );
     this.router.put(
-      '/participants/:id',
-      this.participantController.updateParticipant.bind(this.participantController),
+      "/participants/:id",
+      this.participantController.updateParticipant.bind(
+        this.participantController,
+      ),
     );
     this.router.delete(
-      '/participants/:id',
-      this.participantController.deleteParticipant.bind(this.participantController),
+      "/participants/:id",
+      this.participantController.deleteParticipant.bind(
+        this.participantController,
+      ),
     );
   }
 

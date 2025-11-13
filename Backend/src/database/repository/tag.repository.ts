@@ -1,8 +1,8 @@
-import {eq, inArray, or} from 'drizzle-orm';
+import { eq, inArray, or } from "drizzle-orm";
 
-import type { Database } from '../index';
-import { tag } from '../schema/tag.schema';
-import { CreateTag, UpdateTag } from '../../validation/validation';
+import type { Database } from "../index";
+import { tag } from "../schema/tag.schema";
+import { CreateTag, UpdateTag } from "../../validation/validation";
 
 export class TagRepository {
   constructor(private readonly database: Database) {}
@@ -17,10 +17,7 @@ export class TagRepository {
   // Gibt ein spezifisches Tag anhand der ID oder des Namens zurück
   async getTagByNameOrId(ids: string[], names: string[]) {
     return this.database.query.tag.findFirst({
-      where: or(
-        inArray(tag.id, ids),
-        inArray(tag.name, names)
-      ),
+      where: or(inArray(tag.id, ids), inArray(tag.name, names)),
     });
   }
 

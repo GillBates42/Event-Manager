@@ -1,11 +1,11 @@
-import { relations } from 'drizzle-orm';
-import { pgTable, unique, varchar } from 'drizzle-orm/pg-core';
+import { relations } from "drizzle-orm";
+import { pgTable, unique, varchar } from "drizzle-orm/pg-core";
 
-import { commonSchema } from './common.schema';
-import { eventToTag } from './event-to-tag.schema';
+import { commonSchema } from "./common.schema";
+import { eventToTag } from "./event-to-tag.schema";
 
 export const tag = pgTable(
-  'tags',
+  "tags",
   {
     ...commonSchema,
     name: varchar({ length: 255 }).notNull(),

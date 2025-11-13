@@ -1,9 +1,9 @@
-import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
-import { z } from 'zod';
+import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import { z } from "zod";
 
-import { event } from '../database/schema/event.schema';
-import { tag } from '../database/schema/tag.schema';
-import { participant } from '../database/schema/participant.schema';
+import { event } from "../database/schema/event.schema";
+import { tag } from "../database/schema/tag.schema";
+import { participant } from "../database/schema/participant.schema";
 
 export const selectEventZodSchema = createSelectSchema(event);
 /**
@@ -28,7 +28,7 @@ export const createEventZodSchema = createInsertSchema(event, {
           id: z.string().uuid(),
           name: z.string().min(1).max(255).optional(),
           color: z.string().min(1).max(255).optional(),
-        })
+        }),
       )
       .optional(),
     participants: z
@@ -39,7 +39,8 @@ export const createEventZodSchema = createInsertSchema(event, {
             name: z.string().min(1).max(255).optional(),
           })
           .refine((data) => data.id ?? data.name, {
-            message: 'At least one of id or name must be provided for participant',
+            message:
+              "At least one of id or name must be provided for participant",
           }),
       )
       .optional(),
@@ -76,11 +77,10 @@ export const createTagZodSchema = createInsertSchema(tag, {
 export const updateTagZodSchema = createInsertSchema(tag, {
   name: z.string().min(1).max(255).optional(),
   color: z.string().min(1).max(64).optional(),
-})
-  .pick({
-    name: true,
-    color: true,
-  })
+}).pick({
+  name: true,
+  color: true,
+});
 
 // Participant Schemas
 export const selectParticipantZodSchema = createSelectSchema(participant);
@@ -99,10 +99,9 @@ export const createParticipantZodSchema = createInsertSchema(participant, {
  */
 export const updateParticipantZodSchema = createInsertSchema(participant, {
   name: z.string().min(1).max(255).optional(),
-})
-  .pick({
-    name: true,
-  })
+}).pick({
+  name: true,
+});
 
 export type Event = z.infer<typeof selectEventZodSchema>;
 export type CreateEvent = z.infer<typeof createEventZodSchema>;

@@ -1,8 +1,11 @@
-import { eq } from 'drizzle-orm';
+import { eq } from "drizzle-orm";
 
-import { Database } from '../index';
-import { participant } from '../schema/participant.schema';
-import { CreateParticipant, UpdateParticipant } from '../../validation/validation';
+import { Database } from "../index";
+import { participant } from "../schema/participant.schema";
+import {
+  CreateParticipant,
+  UpdateParticipant,
+} from "../../validation/validation";
 
 export class ParticipantRepository {
   constructor(private readonly database: Database) {}

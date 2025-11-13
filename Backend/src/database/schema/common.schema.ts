@@ -1,4 +1,4 @@
-import { timestamp, uuid } from 'drizzle-orm/pg-core';
+import { timestamp, uuid } from "drizzle-orm/pg-core";
 
 export const commonSchema = {
   id: uuid().primaryKey().defaultRandom(),
@@ -7,4 +7,3 @@ export const commonSchema = {
     .defaultNow()
     .$onUpdate(() => new Date()),
 };
-

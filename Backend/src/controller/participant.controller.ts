@@ -1,11 +1,11 @@
-import { Request, Response } from 'express';
-import { z } from 'zod';
+import { Request, Response } from "express";
+import { z } from "zod";
 
-import { ParticipantRepository } from '../database/repository/participant.repository';
+import { ParticipantRepository } from "../database/repository/participant.repository";
 import {
   createParticipantZodSchema,
   updateParticipantZodSchema,
-} from '../validation/validation';
+} from "../validation/validation";
 
 export class ParticipantController {
   constructor(private readonly participantRepository: ParticipantRepository) {}
@@ -17,10 +17,9 @@ export class ParticipantController {
 
   async createParticipant(req: Request, res: Response): Promise<void> {
     const validatedData = createParticipantZodSchema.parse(req.body);
-    console.log('Validated Data:', validatedData);
-    const createdParticipant = await this.participantRepository.createParticipant(
-      validatedData,
-    );
+    console.log("Validated Data:", validatedData);
+    const createdParticipant =
+      await this.participantRepository.createParticipant(validatedData);
     res.status(201).send(createdParticipant);
   }
 
@@ -28,21 +27,23 @@ export class ParticipantController {
     const { id } = req.params;
     const validatedId = z
       .string()
-      .uuid({ message: 'Invalid participant id format' })
+      .uuid({ message: "Invalid participant id format" })
       .parse(id);
 
-    const existingParticipant = await this.participantRepository.getParticipantById(validatedId);
+    const existingParticipant =
+      await this.participantRepository.getParticipantById(validatedId);
     if (!existingParticipant) {
-      res.status(404).json({ errors: ['Participant not found'] });
+      res.status(404).json({ errors: ["Participant not found"] });
       return;
     }
 
     const validatedData = updateParticipantZodSchema.parse(req.body);
 
-    const updatedParticipant = await this.participantRepository.updateParticipant(
-      validatedId,
-      validatedData,
-    );
+    const updatedParticipant =
+      await this.participantRepository.updateParticipant(
+        validatedId,
+        validatedData,
+      );
     res.send(updatedParticipant);
   }
 
@@ -50,12 +51,13 @@ export class ParticipantController {
     const { id } = req.params;
     const validatedId = z
       .string()
-      .uuid({ message: 'Invalid participant id format' })
+      .uuid({ message: "Invalid participant id format" })
       .parse(id);
 
-    const existingParticipant = await this.participantRepository.getParticipantById(validatedId);
+    const existingParticipant =
+      await this.participantRepository.getParticipantById(validatedId);
     if (!existingParticipant) {
-      res.status(404).json({ errors: ['Participant not found'] });
+      res.status(404).json({ errors: ["Participant not found"] });
       return;
     }
 

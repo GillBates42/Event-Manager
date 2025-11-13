@@ -1,16 +1,16 @@
-import { App } from './app';
-import { ENV } from './config/env.config';
-import { EventController } from './controller/event.controller';
-import { HealthController } from './controller/health.controller';
-import { TagController } from './controller/tag.controller';
-import { ParticipantController } from './controller/participant.controller';
-import { Database, db } from './database';
-import { EventRepository } from './database/repository/event.repository';
-import { TagRepository } from './database/repository/tag.repository';
-import { ParticipantRepository } from './database/repository/participant.repository';
-import { Routes } from './routes/routes';
-import { HolidayService } from './services/holiday.service';
-import { Server } from './server';
+import { App } from "./app";
+import { ENV } from "./config/env.config";
+import { EventController } from "./controller/event.controller";
+import { HealthController } from "./controller/health.controller";
+import { TagController } from "./controller/tag.controller";
+import { ParticipantController } from "./controller/participant.controller";
+import { Database, db } from "./database";
+import { EventRepository } from "./database/repository/event.repository";
+import { TagRepository } from "./database/repository/tag.repository";
+import { ParticipantRepository } from "./database/repository/participant.repository";
+import { Routes } from "./routes/routes";
+import { HolidayService } from "./services/holiday.service";
+import { Server } from "./server";
 
 export const DI = {} as {
   app: App;

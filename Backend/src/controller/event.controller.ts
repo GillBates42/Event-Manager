@@ -1,15 +1,15 @@
 // event.controller.ts
-import { Request, Response } from 'express';
-import { z } from 'zod';
+import { Request, Response } from "express";
+import { z } from "zod";
 
-import { EventRepository } from '../database/repository/event.repository';
-import { TagRepository } from '../database/repository/tag.repository';
-import { ParticipantRepository } from '../database/repository/participant.repository';
+import { EventRepository } from "../database/repository/event.repository";
+import { TagRepository } from "../database/repository/tag.repository";
+import { ParticipantRepository } from "../database/repository/participant.repository";
 import {
   createEventZodSchema,
   updateEventZodSchema,
-} from '../validation/validation';
-import { HolidayService } from '../services/holiday.service';
+} from "../validation/validation";
+import { HolidayService } from "../services/holiday.service";
 
 export class EventController {
   constructor(
@@ -24,13 +24,13 @@ export class EventController {
       .boolean()
       .default(true)
       .parse(
-        req.query['withRelations'] === 'true' ||
-          req.query['withRelations'] === undefined,
+        req.query["withRelations"] === "true" ||
+          req.query["withRelations"] === undefined,
       );
     const withHolidays = z
       .boolean()
       .default(false)
-      .parse(req.query['withHolidays'] === 'true');
+      .parse(req.query["withHolidays"] === "true");
 
     const events = await this.eventRepository.getAllEvents(withRelations);
 
@@ -39,7 +39,12 @@ export class EventController {
       for (const ev of events) {
         try {
           // startDatetime might be a string or Date depending on ORM mapping
-          const iso = typeof ev.startDatetime === 'string' ? ev.startDatetime : (ev.startDatetime instanceof Date ? ev.startDatetime.toISOString() : undefined);
+          const iso =
+            typeof ev.startDatetime === "string"
+              ? ev.startDatetime
+              : ev.startDatetime instanceof Date
+                ? ev.startDatetime.toISOString()
+                : undefined;
           const info = await this.holidayService.getHolidayInfo(iso);
           if (info) {
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -56,13 +61,13 @@ export class EventController {
   }
 
   async createEvent(req: Request, res: Response): Promise<void> {
-    console.log('Creating event with data:', req.body);
+    console.log("Creating event with data:", req.body);
     const validatedData = createEventZodSchema.parse(req.body);
 
     const createdEvent = await this.eventRepository.createEvent(validatedData);
 
     if (!createdEvent) {
-      res.status(500).json({ errors: ['Failed to create event'] });
+      res.status(500).json({ errors: ["Failed to create event"] });
       return;
     }
 
@@ -75,10 +80,9 @@ export class EventController {
           );
 
           if (existingTag) {
-            await this.eventRepository.associateTagsWithEvent(
-              createdEvent.id,
-              [existingTag.id],
-            );
+            await this.eventRepository.associateTagsWithEvent(createdEvent.id, [
+              existingTag.id,
+            ]);
           }
         }
       }
@@ -87,9 +91,8 @@ export class EventController {
     if (validatedData.participants) {
       for (const participant of validatedData.participants) {
         if (participant.id) {
-          const existingParticipant = await this.participantRepository.getParticipantById(
-            participant.id,
-          );
+          const existingParticipant =
+            await this.participantRepository.getParticipantById(participant.id);
 
           if (existingParticipant) {
             await this.eventRepository.associateParticipantsWithEvent(
@@ -110,18 +113,21 @@ export class EventController {
   }
 
   async updateEvent(req: Request, res: Response): Promise<void> {
-    console.log('Updating event with data:', req.body);
+    console.log("Updating event with data:", req.body);
     const { id } = req.params;
-    const validatedId = z.string().uuid({ message: 'Invalid event id format' }).parse(id);
+    const validatedId = z
+      .string()
+      .uuid({ message: "Invalid event id format" })
+      .parse(id);
 
     const existingEvent = await this.eventRepository.getEventById(validatedId);
     if (!existingEvent) {
-      res.status(404).json({ errors: ['Event not found'] });
+      res.status(404).json({ errors: ["Event not found"] });
       return;
     }
 
     const validatedData = updateEventZodSchema.parse(req.body);
-    console.log('Validated data for update:', validatedData);
+    console.log("Validated data for update:", validatedData);
 
     const { tags, participants, ...eventProps } = validatedData as any;
 
@@ -132,7 +138,10 @@ export class EventController {
       const tagIds: string[] = [];
       for (const t of tags) {
         if (!t?.id) continue;
-        const existingTag = await this.tagRepository.getTagByNameOrId([t.id], []);
+        const existingTag = await this.tagRepository.getTagByNameOrId(
+          [t.id],
+          [],
+        );
         if (!existingTag) {
           res.status(400).json({ errors: [`Tag not found: ${t.id}`] });
           return;
@@ -147,17 +156,24 @@ export class EventController {
       const participantIds: string[] = [];
       for (const p of participants) {
         if (!p?.id) continue;
-        const existingParticipant = await this.participantRepository.getParticipantById(p.id);
+        const existingParticipant =
+          await this.participantRepository.getParticipantById(p.id);
         if (!existingParticipant) {
           res.status(400).json({ errors: [`Participant not found: ${p.id}`] });
           return;
         }
         participantIds.push(existingParticipant.id);
       }
-      await this.eventRepository.replaceEventParticipants(validatedId, participantIds);
+      await this.eventRepository.replaceEventParticipants(
+        validatedId,
+        participantIds,
+      );
     }
 
-    const eventWithRelations = await this.eventRepository.getEventById(validatedId, true);
+    const eventWithRelations = await this.eventRepository.getEventById(
+      validatedId,
+      true,
+    );
     res.send(eventWithRelations);
   }
 
@@ -165,12 +181,12 @@ export class EventController {
     const { id } = req.params;
     const validatedId = z
       .string()
-      .uuid({ message: 'Invalid event id format' })
+      .uuid({ message: "Invalid event id format" })
       .parse(id);
 
     const existingEvent = await this.eventRepository.getEventById(validatedId);
     if (!existingEvent) {
-      res.status(404).json({ errors: ['Event not found'] });
+      res.status(404).json({ errors: ["Event not found"] });
       return;
     }
 

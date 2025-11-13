@@ -1,4 +1,4 @@
-import { ENV } from '../config/env.config';
+import { ENV } from "../config/env.config";
 
 export type Holiday = {
   date: string; // e.g. '2025-01-01'
@@ -44,20 +44,22 @@ export class HolidayService {
 
   // dateISO: date string like '2025-01-01T12:00:00Z' or '2025-01-01'
   // Important: We resolve the date in the server's local timezone. Set TZ=Europe/Berlin in container for DE.
-  async getHolidayInfo(dateISO?: string | null): Promise<HolidayInfo | undefined> {
+  async getHolidayInfo(
+    dateISO?: string | null,
+  ): Promise<HolidayInfo | undefined> {
     if (!dateISO) return undefined;
     const date = new Date(dateISO);
     if (isNaN(date.getTime())) return undefined;
 
     // Use local time (container TZ) for holiday day matching
     const year = date.getFullYear();
-    const yyyy = year.toString().padStart(4, '0');
-    const mm = (date.getMonth() + 1).toString().padStart(2, '0');
-    const dd = date.getDate().toString().padStart(2, '0');
+    const yyyy = year.toString().padStart(4, "0");
+    const mm = (date.getMonth() + 1).toString().padStart(2, "0");
+    const dd = date.getDate().toString().padStart(2, "0");
     const target = `${yyyy}-${mm}-${dd}`;
 
     const holidays = await this.getHolidaysForYear(year);
-    const match = holidays.find(h => h.date === target);
+    const match = holidays.find((h) => h.date === target);
     if (match) {
       return { isHoliday: true, name: match.localName || match.name };
     }

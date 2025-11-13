@@ -17,4 +17,4 @@ ENV NODE_ENV=production
 EXPOSE 3000
 
 # Run migrations then start
-CMD ["sh", "-c", "npm run db:migrate && node dist/index.js"]
+CMD ["sh", "-c", "npm run db:generate && npm run db:migrate && node dist/index.js"]

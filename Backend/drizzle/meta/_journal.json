@@ -8,6 +8,13 @@
       "when": 1762078118784,
       "tag": "0000_polite_sphinx",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1762989492356,
+      "tag": "0001_loose_warbound",
+      "breakpoints": true
     }
   ]
 }

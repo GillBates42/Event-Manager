@@ -34,6 +34,25 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 ## Expanding the ESLint configuration
 
+## Tests
+
+Dieses Frontend verwendet Vitest und React Testing Library für automatisierte UI- und Hook-Tests.
+
+- Testkonfiguration: siehe `vite.config.ts` (test-Abschnitt) und `src/test/setup.ts` (Jest-DOM Matcher, Devtools-Mock, matchMedia).
+- Test-Helfer: `src/test/test-utils.tsx` stellt `renderWithProviders` bereit (QueryClient, ColorModeProvider, optional Router).
+
+Befehle:
+
+```powershell
+npm run test        # Einmalige Ausführung
+npm run test:watch  # Watch-Modus
+npm run test:ui     # Vitest UI
+```
+
+Hinweise:
+- Tests, die `App` rendern, verwenden `withRouter: false`, weil `App` bereits einen Router einbettet.
+- Netzwerkaufrufe werden in Tests via Mocks der Hooks (z. B. `@/adapter/api/useEvents`) verhindert.
+
 If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
 ```js

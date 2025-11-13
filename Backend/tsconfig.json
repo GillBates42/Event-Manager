@@ -11,7 +11,9 @@
     "moduleResolution": "nodenext",
     "target": "esnext",
     "lib": ["esnext"],
-    "types": ["node"],
+  // Include Node and Jest global type definitions so test files opened in the editor
+  // (even if excluded from compilation) recognize describe/it/etc.
+  "types": ["node", "jest"],
 
     // Other Outputs
     "sourceMap": true,

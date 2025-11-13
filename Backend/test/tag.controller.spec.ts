@@ -1,6 +1,5 @@
-// Minimal globals to satisfy TS without installed Jest types during authoring
-// They will be superseded by @types/jest at runtime
-declare const describe: any, it: any, expect: any, beforeEach: any, jest: any;
+// Jest types are now provided via tsconfig (types: ["node", "jest"]).
+// Manual global declarations removed.
 import { Request, Response } from 'express';
 import { TagController } from '../src/controller/tag.controller';
 

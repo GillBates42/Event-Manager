@@ -1,0 +1,22 @@
+{
+  // Separate TS config for test files so editor gets Jest globals without
+  // polluting the build config. We do NOT extend the root config because that
+  // sets rootDir to src only; here we want both src and test.
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "esnext",
+    "lib": ["esnext"],
+    "types": ["node", "jest"],
+    "noEmit": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    // Root is project root so imports from src resolve cleanly
+    "rootDir": "..",
+    // Keep strictness similar to main config (optional to relax)
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["../src/**/*.ts", "**/*.ts"],
+  "exclude": ["helpers/**/*", "../dist", "../drizzle/**/*"]
+}

@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Ensure Jest globals are available in test files
+    "types": ["node", "jest"],
+    // Don't emit build artifacts for tests
+    "noEmit": true,
+    // Allow both src and test folders
+    "rootDir": "."
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts"],
+  "exclude": ["dist", "drizzle/**/*"]
+}

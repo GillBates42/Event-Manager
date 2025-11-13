@@ -1,8 +1,8 @@
-import { eq, inArray, or } from "drizzle-orm";
+import { eq, inArray, or } from 'drizzle-orm';
 
-import type { Database } from "../index";
-import { tag } from "../schema/tag.schema";
-import { CreateTag, UpdateTag } from "../../validation/validation";
+import type { Database } from '../index';
+import { tag } from '../schema/tag.schema';
+import { CreateTag, UpdateTag } from '../../validation/validation';
 
 export class TagRepository {
   constructor(private readonly database: Database) {}

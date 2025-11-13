@@ -1,18 +1,18 @@
-import { relations } from "drizzle-orm";
-import { pgTable, primaryKey, uuid } from "drizzle-orm/pg-core";
+import { relations } from 'drizzle-orm';
+import { pgTable, primaryKey, uuid } from 'drizzle-orm/pg-core';
 
-import { event } from "./event.schema";
-import { participant } from "./participant.schema";
+import { event } from './event.schema';
+import { participant } from './participant.schema';
 
 export const eventToParticipant = pgTable(
-  "event_participants",
+  'event_participants',
   {
     eventId: uuid()
       .notNull()
-      .references(() => event.id, { onDelete: "cascade" }),
+      .references(() => event.id, { onDelete: 'cascade' }),
     participantId: uuid()
       .notNull()
-      .references(() => participant.id, { onDelete: "cascade" }),
+      .references(() => participant.id, { onDelete: 'cascade' }),
   },
   (t) => ({
     pk: primaryKey({ columns: [t.eventId, t.participantId] }),

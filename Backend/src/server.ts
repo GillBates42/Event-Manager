@@ -1,7 +1,7 @@
-import * as http from "http";
+import * as http from 'http';
 
-import { App } from "./app";
-import { EnvType } from "./config/env.config";
+import { App } from './app';
+import { EnvType } from './config/env.config';
 
 export class Server {
   constructor(
@@ -21,7 +21,7 @@ export class Server {
   private _handleExit = (server: http.Server) => {
     if (server) {
       server.close(() => {
-        console.info("Server closed");
+        console.info('Server closed');
         process.exit(1);
       });
     } else {
@@ -38,13 +38,13 @@ export class Server {
       this._handleExit(server);
     };
 
-    process.on("uncaughtException", handler);
-    process.on("unhandledRejection", handler);
+    process.on('uncaughtException', handler);
+    process.on('unhandledRejection', handler);
   };
 
   private _handleSigterm = (server: http.Server) => {
-    process.on("SIGTERM", () => {
-      console.info("SIGTERM received");
+    process.on('SIGTERM', () => {
+      console.info('SIGTERM received');
       if (server) {
         server.close();
       }

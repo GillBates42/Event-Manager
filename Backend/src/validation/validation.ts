@@ -1,9 +1,9 @@
-import { createInsertSchema, createSelectSchema } from "drizzle-zod";
-import { z } from "zod";
+import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
+import { z } from 'zod';
 
-import { event } from "../database/schema/event.schema";
-import { tag } from "../database/schema/tag.schema";
-import { participant } from "../database/schema/participant.schema";
+import { event } from '../database/schema/event.schema';
+import { tag } from '../database/schema/tag.schema';
+import { participant } from '../database/schema/participant.schema';
 
 export const selectEventZodSchema = createSelectSchema(event);
 /**
@@ -40,7 +40,7 @@ export const createEventZodSchema = createInsertSchema(event, {
           })
           .refine((data) => data.id ?? data.name, {
             message:
-              "At least one of id or name must be provided for participant",
+              'At least one of id or name must be provided for participant',
           }),
       )
       .optional(),

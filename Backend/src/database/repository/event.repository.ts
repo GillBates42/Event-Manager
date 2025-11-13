@@ -1,9 +1,9 @@
-import { and, eq } from "drizzle-orm";
-import { Database } from "../index";
-import { CreateEvent, UpdateEvent } from "../../validation/validation";
-import { event } from "../schema/event.schema";
-import { eventToTag } from "../schema/event-to-tag.schema";
-import { eventToParticipant } from "../schema/event-to-participant.schema";
+import { and, eq } from 'drizzle-orm';
+import { Database } from '../index';
+import { CreateEvent, UpdateEvent } from '../../validation/validation';
+import { event } from '../schema/event.schema';
+import { eventToTag } from '../schema/event-to-tag.schema';
+import { eventToParticipant } from '../schema/event-to-participant.schema';
 
 export class EventRepository {
   constructor(private readonly database: Database) {}

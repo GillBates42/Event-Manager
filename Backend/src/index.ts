@@ -1,4 +1,4 @@
-import { DI, initializeDependencyInjection } from "./dependency-injection";
+import { DI, initializeDependencyInjection } from './dependency-injection';
 
 initializeDependencyInjection();
 

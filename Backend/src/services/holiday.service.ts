@@ -1,4 +1,4 @@
-import { ENV } from "../config/env.config";
+import { ENV } from '../config/env.config';
 
 export type Holiday = {
   date: string; // e.g. '2025-01-01'
@@ -53,9 +53,9 @@ export class HolidayService {
 
     // Use local time (container TZ) for holiday day matching
     const year = date.getFullYear();
-    const yyyy = year.toString().padStart(4, "0");
-    const mm = (date.getMonth() + 1).toString().padStart(2, "0");
-    const dd = date.getDate().toString().padStart(2, "0");
+    const yyyy = year.toString().padStart(4, '0');
+    const mm = (date.getMonth() + 1).toString().padStart(2, '0');
+    const dd = date.getDate().toString().padStart(2, '0');
     const target = `${yyyy}-${mm}-${dd}`;
 
     const holidays = await this.getHolidaysForYear(year);

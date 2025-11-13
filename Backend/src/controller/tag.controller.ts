@@ -1,12 +1,12 @@
-import { Request, Response } from "express";
-import { z } from "zod";
+import { Request, Response } from 'express';
+import { z } from 'zod';
 
-import { TagRepository } from "../database/repository/tag.repository";
-import { EventRepository } from "../database/repository/event.repository";
+import { TagRepository } from '../database/repository/tag.repository';
+import { EventRepository } from '../database/repository/event.repository';
 import {
   createTagZodSchema,
   updateTagZodSchema,
-} from "../validation/validation";
+} from '../validation/validation';
 
 export class TagController {
   constructor(
@@ -20,7 +20,7 @@ export class TagController {
   }
 
   async createTag(req: Request, res: Response): Promise<void> {
-    console.log("Creating tag with data:", req.body);
+    console.log('Creating tag with data:', req.body);
     const validatedData = createTagZodSchema.parse(req.body);
 
     const createdTag = await this.tagRepository.createTag(validatedData);
@@ -31,7 +31,7 @@ export class TagController {
     const { id } = req.params;
     const validatedId = z
       .string()
-      .uuid({ message: "Invalid tag id format" })
+      .uuid({ message: 'Invalid tag id format' })
       .parse(id);
 
     const existingTag = await this.tagRepository.getTagByNameOrId(
@@ -39,7 +39,7 @@ export class TagController {
       [],
     );
     if (!existingTag) {
-      res.status(404).json({ errors: ["Tag not found"] });
+      res.status(404).json({ errors: ['Tag not found'] });
       return;
     }
 
@@ -56,7 +56,7 @@ export class TagController {
     const { id } = req.params;
     const validatedId = z
       .string()
-      .uuid({ message: "Invalid tag id format" })
+      .uuid({ message: 'Invalid tag id format' })
       .parse(id);
 
     const existingTag = await this.tagRepository.getTagByNameOrId(
@@ -64,7 +64,7 @@ export class TagController {
       [],
     );
     if (!existingTag) {
-      res.status(404).json({ errors: ["Tag not found"] });
+      res.status(404).json({ errors: ['Tag not found'] });
       return;
     }
 
@@ -77,7 +77,7 @@ export class TagController {
     const { id } = req.params;
     const validatedId = z
       .string()
-      .uuid({ message: "Invalid tag id format" })
+      .uuid({ message: 'Invalid tag id format' })
       .parse(id);
 
     const existingTag = await this.tagRepository.getTagByNameOrId(
@@ -85,11 +85,11 @@ export class TagController {
       [],
     );
     if (!existingTag) {
-      res.status(404).json({ errors: ["Tag not found"] });
+      res.status(404).json({ errors: ['Tag not found'] });
       return;
     }
 
-    const withRelations = req.query["withRelations"] === "false" ? false : true;
+    const withRelations = req.query['withRelations'] === 'false' ? false : true;
     const events = await this.eventRepository.getEventsByTagId(
       validatedId,
       withRelations,

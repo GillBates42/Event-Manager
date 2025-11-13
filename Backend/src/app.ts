@@ -1,8 +1,8 @@
-import express, { Application } from "express";
-import helmet from "helmet";
-import cors from "cors";
-import { Routes } from "./routes/routes";
-import { globalErrorHandler } from "./utils/global-error";
+import express, { Application } from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import { Routes } from './routes/routes';
+import { globalErrorHandler } from './utils/global-error';
 
 export class App {
   private app: Application;
@@ -27,7 +27,7 @@ export class App {
   }
 
   private _registerRoutes() {
-    this.app.use("/api", this.routes.getRouter());
+    this.app.use('/api', this.routes.getRouter());
   }
 
   private _registerErrorHandlers() {

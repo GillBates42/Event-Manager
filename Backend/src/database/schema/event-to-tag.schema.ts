@@ -1,18 +1,18 @@
-import { relations } from "drizzle-orm";
-import { pgTable, primaryKey, uuid } from "drizzle-orm/pg-core";
+import { relations } from 'drizzle-orm';
+import { pgTable, primaryKey, uuid } from 'drizzle-orm/pg-core';
 
-import { event } from "./event.schema";
-import { tag } from "./tag.schema";
+import { event } from './event.schema';
+import { tag } from './tag.schema';
 
 export const eventToTag = pgTable(
-  "event_tags",
+  'event_tags',
   {
     eventId: uuid()
       .notNull()
-      .references(() => event.id, { onDelete: "cascade" }),
+      .references(() => event.id, { onDelete: 'cascade' }),
     tagId: uuid()
       .notNull()
-      .references(() => tag.id, { onDelete: "cascade" }),
+      .references(() => tag.id, { onDelete: 'cascade' }),
   },
   (t) => ({
     pk: primaryKey({ columns: [t.eventId, t.tagId] }),

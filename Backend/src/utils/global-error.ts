@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from "express";
-import { ZodError } from "zod";
+import { NextFunction, Request, Response } from 'express';
+import { ZodError } from 'zod';
 
 // Fängt alle Fehler ab, die in der Express-App auftreten
 export function globalErrorHandler(
@@ -17,10 +17,10 @@ export function globalErrorHandler(
   }
 
   // Alle anderen (nicht behandelten) Fehler
-  console.error("Unhandled error:", err);
+  console.error('Unhandled error:', err);
 
   // Standardantwort für unerwartete Serverfehler
   res.status(500).json({
-    errors: ["Internal Server Error"],
+    errors: ['Internal Server Error'],
   });
 }

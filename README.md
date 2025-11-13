@@ -1,93 +1,247 @@
-# FWEWS2526769851
+<div align="center">
 
-gdgdfgfd
+# 📄 Event Management System (FWE)
 
-## Getting started
+> 
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+<br/>
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+</div>
 
-## Add your files
+## 🌟 Highlights
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Kurzer Überblick über die Kern‑Mehrwerte auf einen Blick:
+
+- ✅ Einheitliches Event‑Verwaltungssystem: Events mit Tags & Teilnehmenden verknüpfen
+- 🏷️ Tag‑basierte Filter & Tag→Events Ansicht
+- 👥 Teilnehmer‑Zuordnung direkt beim Erstellen & Aktualisieren eines Events
+- 📅 Feiertags‑Erkennung (HolidayInfo) für Event‑Datum (Freestyle Feature)
+- 🧱 Klare Layer: Controller → Repository → Drizzle ORM → PostgreSQL
+- 🔌 Vollständige OpenAPI 3.1 Spezifikation (`openapispec.yml`) + automatisierte Client‑Generierung (Axios)
+- 🧪 Getrennte Unit‑ & Integrations‑Tests (Jest im Backend, Vitest im Frontend) inkl. DB‑Tests mit Testcontainers
+- 📦 Docker Compose für Backend, Frontend & PostgreSQL – reproduzierbares Setup mit einem Befehl
+- ⚙️ TypeScript überall, strenges Linting & Formatierung (ESLint, Prettier)
+- 🚀 Schnelle lokale Entwicklung via Hot Reload (`tsx` / `vite`)
+- 🗃️ Migration & SQL Snapshot Handling über Drizzle‑Kit
+
+## ℹ️ Überblick & Zielsetzung
+
+Das „FWE Event Management System“ ermöglicht das Erstellen, Aktualisieren und Löschen von Events und deren Beziehung zu Tags und Teilnehmenden. Es bietet:
+
+1. Zentrale API zur Pflege von Stammdaten (Events, Tags, Participants)
+2. Relationstabellen für N:M Verknüpfungen (Event↔Tag, Event↔Participant)
+3. Optionale Anreicherung eines Events durch Feiertags‑Informationen (HolidayInfo)
+
+### ✍️ Autor
+
+Ich bin Nick Vonderschmidt. Dieses Projekt habe ich gebaut, um saubere Full‑Stack‑Patterns mit TypeScript und Webentwicklung zu üben.
+
+## 🧱 Architektur
 
 ```
-cd existing_repo
-git remote add origin https://code.fbi.h-da.de/stnivond/fwe-ws-25-26-769851.git
-git branch -M main
-git push -uf origin main
+Frontend (React + Vite + React Query + Axios Client)
+	↓ (HTTP / JSON)
+Backend (Express 5 + Controller Layer)
+	↓ (Repository / Drizzle ORM)
+PostgreSQL (Persistenz)
 ```
 
-## Integrate with your tools
+Layer / Verantwortlichkeiten:
 
-- [ ] [Set up project integrations](https://code.fbi.h-da.de/stnivond/fwe-ws-25-26-769851/-/settings/integrations)
+- Controller (`src/controller/*`): Validierung & Mapping von Requests/Responses
+- Repository (`src/database/repository/*`): Kapselt DB‑Operationen (CRUD, Relationen)
+- Schema (`src/database/schema/*`): Drizzle Tabellen & Relationen, zod Integration
+- Services (`src/services/*`): Fachliche Zusatzlogik (z. B. `holiday.service.ts`)
+- Routing (`src/routes/routes.ts`): Bindet Controller an Pfade `/api/...`
+- Fehlerbehandlung (`src/utils/global-error.ts`): Zentrale Error Middleware
 
-## Collaborate with your team
+Frontend:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+- Generierter API‑Client (`src/adapter/api/__generated`) aus OpenAPI → Typsichere Requests
+- Eigene Hooks (`useEvents.ts`, `useTags.ts`, …) verwenden React Query für Caching & Status
+- Seitenstruktur: `pages/events|tags|participants` + Komponenten für Tabellen & Modals
 
-## Test and Deploy
+## ✨ Features (Explizit dokumentiert)
 
-Use the built-in continuous integration in GitLab.
+| Feature | Beschreibung | Bewertungshinweis |
+|---------|--------------|-------------------|
+| Event CRUD | Erstellen, Anzeigen, Aktualisieren, Löschen von Events | Kernfunktion |
+| Tag CRUD | Verwaltung von Tags (Name, Farbe) | Unterstützt Filter & Zuordnung |
+| Participant CRUD | Teilnehmer anlegen & verwalten | N:M Verknüpfung zu Events |
+| Relation Assignment | Tags & Teilnehmer direkt mit Events verknüpfen | Automatisches Erstellen der Mapping‑Records |
+| Tag→Events Ansicht | Alle Events eines Tags abrufen (`/tags/{id}/events`) | Filterbarkeit |
+| Feiertagsinfo | Optionale Anreicherung eines Events um HolidayInfo | Demonstriert externen Service Layer |
+| OpenAPI Codegen | Konsistenter TS Client aus `openapispec.yml` | Minimiert manuelle Tippfehler |
+| Integration Tests | Datenbank‑gestützte Repository Tests mit Testcontainers | Verifiziert Persistenz & Relationen |
+| Docker Deploy | Einheitlicher Start aller Container | Reproduzierbares Setup |
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## 🗄️ Datenmodell (ER Überblick)
 
-***
+Textuelle Darstellung:
 
-# Editing this README
+- `event` (id UUID, title, description, location, startDatetime, timestamps)
+- `tag` (id UUID, name, color, timestamps)
+- `participant` (id UUID, name, timestamps)
+- `event_to_tag` (eventId ↔ tagId, plus geladene `tag` Relation)
+- `event_to_participant` (eventId ↔ participantId, plus geladene `participant` Relation)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Ein Event kann beliebig viele Tags & Teilnehmer besitzen; Tag/Participant können zu vielen Events gehören (klassisches N:M).
 
-## Suggestions for a good README
+## 🔌 API Übersicht (Auszug)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Basis URL: `http://localhost:3000/api`
 
-## Name
-Choose a self-explaining name for your project.
+| Methode | Pfad | Zweck |
+|---------|------|------|
+| GET | `/events?withRelations=true&withHolidays=false` | Liste aller Events (optionale Relationen & Feiertagsinfo) |
+| POST | `/events` | Neues Event inkl. optionaler Tags & Participants |
+| PUT | `/events/{id}` | Aktualisiert Event + seine Relationen |
+| DELETE | `/events/{id}` | Entfernt ein Event (Kaskadierende Entfernen der Mappings) |
+| GET | `/tags` | Alle Tags |
+| POST | `/tags` | Tag anlegen |
+| PUT | `/tags/{id}` | Tag ändern |
+| DELETE | `/tags/{id}` | Tag löschen |
+| GET | `/tags/{id}/events?withRelations=true` | Events für Tag |
+| GET | `/participants` | Alle Teilnehmenden |
+| POST | `/participants` | Teilnehmer anlegen |
+| PUT | `/participants/{id}` | Teilnehmer ändern |
+| DELETE | `/participants/{id}` | Teilnehmer entfernen |
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Ausführliche Schemas & Modelle: siehe `openapispec.yml`.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Beispiel `curl` Requests
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+```powershell
+# Neues Event erstellen
+curl -X POST http://localhost:3000/api/events -H "Content-Type: application/json" -d '{
+  "title": "Kickoff",
+  "description": "Projektstart",
+  "location": "Konferenzraum A",
+  "startDatetime": "2025-12-01T09:00:00.000Z",
+  "tags": [{"name": "Projekt", "color": "#FF9900"}],
+  "participants": [{"name": "Alice"},{"name": "Bob"}]
+}'
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+# Events mit Relationen laden
+curl "http://localhost:3000/api/events?withRelations=true"
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Tag Events abrufen
+curl "http://localhost:3000/api/tags/<TAG_UUID>/events"
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## ⬇️ Installation & Setup
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 1. Voraussetzungen
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- Node.js ≥ 20
+- Docker & Docker Compose (für empfohlenes Setup)
+- PowerShell (Windows Standard) oder Bash
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### 2. Manuelles Lokales Setup (Ohne Docker)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Backend installieren & starten:
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```powershell
+cd Backend
+copy .env.example .env
+npm install
+npm run db:generate   # Drizzle SQL generieren
+npm run db:migrate    # Migration anwenden
+npm run dev           # Start mit Hot Reload (tsx)
+```
 
-## License
-For open source projects, say how it is licensed.
+Frontend installieren & starten:
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```powershell
+cd Frontend
+npm install
+npm run generate:api  # OpenAPI Client generieren
+npm run dev           # Vite Dev Server
+```
+
+## 🚀 Backend Nutzung
+
+| Script | Zweck |
+|--------|------|
+| `npm run dev` | Entwicklung mit Hot Reload |
+| `npm run build` | TypeScript Build in `dist/` |
+| `npm start` | Produktion (nutzt kompilierten Code) |
+| `npm run test` | Alle Jest Tests |
+| `npm run test:unit` | Nur Unit Tests |
+| `npm run test:coverage` | Coverage Report |
+
+## 🖥️ Frontend Nutzung
+
+| Script | Zweck |
+|--------|------|
+| `npm run dev` | Vite Dev Server |
+| `npm run build` | Produktionsbuild (TypeScript + Bundling) |
+| `npm run preview` | Lokale Vorschau des Build |
+| `npm run test` | Vitest (Headless) |
+| `npm run generate:api` | OpenAPI Client Code generieren |
+
+## 🧪 Tests (Verbindliche Anleitung)
+
+### Backend
+
+- Unit Tests: Controller & Services isoliert
+- Integrations‑Tests: Repository + echte PostgreSQL via Testcontainers
+
+Ausführen:
+
+```powershell
+cd Backend
+npm run test          # komplett
+npm run test:unit     # nur Unit
+npm run test:coverage # mit Coverage
+```
+
+Hinweis: Integrationstests starten einen temporären Container. Docker muss laufen.
+
+Coverage Bericht wird in `coverage/` generiert.
+
+### Frontend
+
+Komponenten & Hooks Tests mit Vitest + Testing Library.
+
+```powershell
+cd Frontend
+npm run test          # einmalig
+npm run test:watch    # Watch Mode
+npm run test:ui       # Interaktive Oberfläche
+```
+
+## 📐 OpenAPI & Client Generierung
+
+Die Spezifikation `openapispec.yml` beschreibt alle Endpunkte & Schemas. Client‑Generierung:
+
+```powershell
+cd Frontend
+npm run generate:api
+```
+
+Ergebnis: Typsicherer Axios Client unter `src/adapter/api/__generated`. Eigene Hooks kapseln Aufrufe & React Query Caching.
+
+## 🎬 Beispielablauf (End‑to‑End)
+
+1. Docker Compose starten
+2. Frontend öffnen → neues Event mit Tag & Teilnehmer erstellen
+3. Tag Detailseite → zugehörige Events prüfen
+4. Backend Integrationstest laufen lassen → Persistenz bestätigt
+5. Optional: Feiertagsinfo durch Setzen eines Feiertagsdatums (z. B. 25.12.) prüfen (`withHolidays=true` Query)
+
+## 🧰 Technologien & Libraries
+
+| Bereich | Technologie |
+|---------|------------|
+| Backend | Node.js, Express 5, TypeScript, Drizzle ORM, PostgreSQL, Zod, Jest, Testcontainers |
+| Frontend | React 19, Vite, TypeScript, React Query, Axios, TailwindCSS, Radix UI, Vitest, Testing Library |
+| Codegen | OpenAPI Generator (typescript-axios) |
+| Qualität | ESLint, Prettier |
+| Infrastruktur | Docker Compose, Postgres 16-alpine |
+
+
+## 🤝 Beiträge & Feedback
+
+Ich freue mich über ehrliches, konkretes Feedback: Was hat gut funktioniert? Wo hakt es? Vorschläge, Bug‑Hinweise  sind willkommen. Danke fürs Ausprobieren!
+

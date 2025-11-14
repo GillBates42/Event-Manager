@@ -134,20 +134,26 @@ curl "http://localhost:3000/api/tags/<TAG_UUID>/events"
 ### 1. Voraussetzungen
 
 - Node.js ≥ 20
-- Docker & Docker Compose (für empfohlenes Setup)
+- Docker & Docker Compose
 - PowerShell (Windows Standard) oder Bash
 
-### 2. Manuelles Lokales Setup (Ohne Docker)
+### 2. Manuelles Lokales Setup
+
+Datenbank starten:
+
+```powershell
+docker compose up -d db
+```
 
 Backend installieren & starten:
 
 ```powershell
 cd Backend
-copy .env.example .env
 npm install
+npm run build
 npm run db:generate   # Drizzle SQL generieren
 npm run db:migrate    # Migration anwenden
-npm run dev           # Start mit Hot Reload (tsx)
+npm run start         # Starten
 ```
 
 Frontend installieren & starten:
@@ -155,7 +161,6 @@ Frontend installieren & starten:
 ```powershell
 cd Frontend
 npm install
-npm run generate:api  # OpenAPI Client generieren
 npm run dev           # Vite Dev Server
 ```
 
@@ -221,6 +226,115 @@ npm run generate:api
 ```
 
 Ergebnis: Typsicherer Axios Client unter `src/adapter/api/__generated`. Eigene Hooks kapseln Aufrufe & React Query Caching.
+
+## 🖼️ Benutzeroberfläche & Bedienung
+
+In diesem Abschnitt wird die Oberfläche beschrieben: Navigation, Seitenaufbau, Symbole, Filter und Modals sowie das Verhalten bei Klicks.
+
+### Navigationsleiste (oben)
+
+- Linke Seite: Drei Navigations‑Buttons „Events“, „Tags“, „Teilnehmer“.
+  - Der aktuell aktive Bereich ist visuell hervorgehoben (gefüllter Button), inaktive Bereiche erscheinen als „Ghost“‑Buttons.
+  - Klick wechselt die Route und lädt die entsprechende Seite.
+- Rechte Seite: Farbschema‑Umschalter (Button mit Icon).
+  - Klick zyklisch: „Hell“ → „Dunkel“ → „System“. Das Icon zeigt den Status:
+   - Sonne: Helles Theme aktiv
+   - Mond: Dunkles Theme aktiv
+   - Monitor: Systemmodus (folgt dem OS)
+
+### Seite: Events
+
+1) Überschrift „Events“ und darunter die Filterleiste.
+
+2) Filter und Suchleiste (Komponente „EventFilters“):
+  - Textfeld „Titel“: Freitext‑Suche innerhalb des Eventtitels (enthält‑Suche, case‑insensitiv).
+  - Textfeld „Ort“: Freitext‑Suche innerhalb des Orts.
+  - Datum „Von“: Datumsfeld (Kalenderauswahl) – begrenzt die Ergebnismenge ab 00:00 Uhr dieses Tages.
+  - Datum „Bis“: Datumsfeld – begrenzt die Ergebnismenge bis 23:59:59 dieses Tages.
+  - Abschnitt „Tags“: Scrollbare Liste mit Checkboxen aller vorhandenen Tags (alphabetisch). Neben dem Namen wird ein Farbpünktchen in Tag‑Farbe angezeigt. Auswahl bedeutet: Ein Event muss alle ausgewählten Tags enthalten (UND‑Filter).
+  - Abschnitt „Teilnehmer“: Scrollbare Liste mit Checkboxen aller Teilnehmenden (alphabetisch). 
+  - Checkbox „Nur Termine an Feiertagen anzeigen“: Blendt alle Events aus, die nicht auf einen Feiertag fallen (nutzt HolidayInfo vom Backend).
+  - Button „Zurücksetzen“: Setzt alle Filter auf den Ausgangszustand (leere Texte, kein Datum, keine ausgewählten Tags/Teilnehmer, Feiertags‑Filter aus).
+  - Technischer Hinweis: Die Filter werden in die URL geschrieben (Query‑Parameter wie `title`, `location`, `dateFrom`, `dateTo`, `tags`, `participants`, `onlyHolidays`). Ein Seiten‑Reload behält die Filter bei, der Zurück‑Button des Browsers führt zu den vorherigen Filterständen.
+
+3) Button „Neues Event erstellen“: Öffnet ein Möglichkeit zur Eingabe.
+
+4) Event‑Tabelle (Komponente „EventTable“):
+  - Spalten: „Titel“, „Erstellt am“, „Aktualisiert am“, „Aktionen“.
+  - Jede Zeile hat einen „Details“‑Button:
+    - Klick klappt eine Detailsektion direkt unter der Zeile aus (Toggle: „Details“ → „Schließen“).
+    - Detailbereich zeigt: Beschreibung, Ort, Startdatum (im Format HH:mm dd.MM.yyyy), Feiertagsstatus (falls verfügbar), Liste der Tags (als farbige, runde Labels) und Teilnehmenden (als Chips).
+  - Feiertag‑Badge: Falls vom Backend `holidayInfo` vorhanden ist, erscheint rechts im Aktionsbereich ein farbiges Badge.
+    - Rot/weiß mit Text = Feiertag (zeigt Namen z. B. „Weihnachten“ als Tooltip/Title)
+    - Grau = „Kein Feiertag“
+  - Aktionen (Icons rechts):
+    - Stift (Pencil): Event bearbeiten → öffnet das Modal mit vorausgefüllten Werten.
+    - Papierkorb (Trash): Event löschen → löscht nach Bestätigung den Datensatz.
+
+5) Event‑Modal (Komponente „EventModal“):
+  - Titel: „Neues Event“ oder „Event bearbeiten“.
+  - Pflichtfelder: Titel, Beschreibung, Ort, Startdatum.
+  - Startdatum: Datums‑/Uhrzeitfeld (datetime‑local). Beim Speichern wird in ISO‑Zeit konvertiert.
+  - Tags auswählen: Checkbox‑Raster (scrollbar), Mehrfachauswahl möglich.
+  - Teilnehmer auswählen: Checkbox‑Raster (scrollbar), Mehrfachauswahl möglich.
+  - Buttons: „Abbrechen“ (schließt ohne Speichern), „Erstellen“/„Speichern“ (validiert und sendet).
+
+Hinweis zu Wochentagen: Ein expliziter Filter nach einem Wochentag (z. B. „nur Freitage“) ist derzeit nicht vorhanden. Workaround: Mit „Von/Bis“ einen Zeitraum eingrenzen, der nur Freitage enthält, oder die Feiertags‑Option nutzen (falls es um gesetzliche Feiertage geht). Erweiterungsvorschlag: Dropdown „Wochentag“ im Filter – kann bei Bedarf ergänzt werden.
+
+### Seite: Tags
+
+1) Überschrift „Tags“ und Button „Neuer Tag erstellen“ (öffnet Tag‑Modal).
+
+2) Tag‑Tabelle (Komponente „TagTable“):
+  - Spalten: „Name“, „Farbe“ (als runder Farbkreis), „Erstellt am“, „Aktualisiert am“, „Aktionen“.
+  - Aktionen (Icons):
+    - Auge (Eye): „Events anzeigen“ → öffnet ein Modal mit allen Events zu diesem Tag (nur Ansicht).
+    - Papierkorb (Trash): Tag löschen.
+    - Stift (Pencil): Tag bearbeiten → öffnet das Tag‑Modal mit vorausgefüllten Daten.
+
+3) Tag‑Modal (Komponente „TagModal“):
+  - Felder: „Name“ (Pflicht), „Farbe“ (Color‑Picker). Unterhalb wird die aktuelle Farbe als Kreissymbol und Hexwert angezeigt.
+  - Button: „Tag erstellen“ bzw. „Tag bearbeiten“.
+
+4) Tag→Events‑Modal (Komponente „TagEventsModal“):
+  - Titel: „Events für Tag: <Tag‑Name>“.
+  - Anzeige: Event‑Tabelle in schmalerer Form; Aktionen zum Bearbeiten/Löschen sind hier bewusst nicht aktiv – Fokus auf die Ansicht.
+  - Details‑Button pro Event klappt die Detailsektion analog zur Events‑Seite aus.
+
+### Seite: Teilnehmer
+
+1) Überschrift „Teilnehmer“ und Button „Neuer Teilnehmer“ (öffnet Teilnehmer‑Modal).
+
+2) Teilnehmer‑Tabelle (Komponente „ParticipantTable“):
+  - Spalten: „Name“, „Erstellt am“, „Aktualisiert am“, „Aktionen“.
+  - Aktionen:
+    - „Details“‑Button: Öffnet eine Detailansicht des Teilnehmers.
+    - Stift (Pencil): Bearbeiten.
+    - Papierkorb (Trash): Löschen.
+
+3) Teilnehmer‑Modal (Komponente „ParticipantModal“):
+  - Feld: „Name“ (Pflicht).
+  - Button: „Teilnehmer erstellen“ bzw. „Teilnehmer bearbeiten“.
+
+4) Teilnehmer‑Detailmodal (Komponente „ParticipantDetailModal“):
+  - Titel: „Events von: <Name>“.
+  - Tabelle mit Events dieser Person:
+    - Spalten: Titel, Start (HH:mm dd.MM.yyyy), Status.
+    - Status‑Badge: „Bevorstehend“ (grün) wenn Startdatum in der Zukunft, sonst „Vergangen“ (grau).
+  - Falls keine Events existieren: Meldung „Keine Events vorhanden“.
+
+### Symbole & Bedeutungen (Legende)
+
+- Stift (Pencil): Bearbeiten
+- Papierkorb (Trash): Löschen
+- Auge (Eye): Ansehen/Öffnen einer Detailansicht (z. B. „Events anzeigen“ bei Tags)
+- Sonne/Mond/Monitor: Umschalten des Farbschemas (hell/dunkel/system)
+
+### Interaktions‑Hinweise
+
+- Alle Buttons besitzen sinnvolle ARIA‑Labels oder Texte („Details anzeigen“, „Event bearbeiten“ etc.).
+- Tabellen unterstützen „Details“ inline, ohne Seitenwechsel – schnellere Einsicht in verknüpfte Tags/Teilnehmer.
+- Filter wirken sofort; es ist kein zusätzlicher „Suchen“‑Button notwendig. Die URL spiegelt den Filterzustand wider.
 
 ## 🎬 Beispielablauf (End‑to‑End)
 

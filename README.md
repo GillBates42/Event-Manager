@@ -216,16 +216,120 @@ npm run test:watch    # Watch Mode
 npm run test:ui       # Interaktive Oberfläche
 ```
 
-## 📐 OpenAPI & Client Generierung
+## 📬 API Test mit Postman
 
-Die Spezifikation `openapispec.yml` beschreibt alle Endpunkte & Schemas. Client‑Generierung:
+In `Backend/postman/` liegen zwei Dateien:
 
-```powershell
-cd Frontend
-npm run generate:api
+- `FWE_API.postman_collection.json`
+- `FWE_API.postman_environment.json`
+
+Damit kannst du die REST‑API schnell manuell oder automatisiert prüfen.
+
+### 1. Installation
+
+1. Postman Desktop von https://www.postman.com/downloads/ installieren.
+2. Anwendung starten.
+
+### 2. Import der Collection & Environment
+
+1. Klick auf „Import“ (oben links).
+2. Reiter „Files“ wählen.
+3. Beide Dateien aus `Backend/postman/` auswählen und importieren.
+4. Rechts oben das Environment auswählen (Dropdown) – z. B. „FWE Local“.
+
+### 3. Environment Variablen anpassen
+
+Öffne das Environment (Zahnrad → „Edit“):
+
+Typische Variablen (Beispiele, falls noch nicht gesetzt):
+- `baseUrl` = http://localhost:3000/api
+- Optional später: `authToken` (falls Auth ergänzt wird)
+
+Speichern → sicherstellen, dass das Environment ausgewählt ist.
+
+In den Requests wird `{{baseUrl}}` automatisch ersetzt, z. B. `{{baseUrl}}/events?withRelations=true`.
+
+### 4. Einzelne Requests ausführen
+
+1. In der Collection einen Ordner oder Request anklicken (z. B. „GET Events“).
+2. „Send“ drücken → Response erscheint unten.
+3. Query‑Parameter variieren:
+   - `withRelations=true`
+   - `withHolidays=true`
+   - Filter: `title=Kickoff&location=Konferenzraum`
+4. Body bei POST/PUT auf „raw“ + „JSON“ stellen. Beispiel Body für Event:
+```json
+{
+  "title": "Kickoff",
+  "description": "Projektstart",
+  "location": "Konferenzraum A",
+  "startDatetime": "2025-12-01T09:00:00.000Z",
+  "tags": [{"name": "Projekt", "color": "#FF9900"}],
+  "participants": [{"name": "Alice"}, {"name": "Bob"}]
+}
 ```
 
-Ergebnis: Typsicherer Axios Client unter `src/adapter/api/__generated`. Eigene Hooks kapseln Aufrufe & React Query Caching.
+### 5. Tests in Postman hinzufügen (optional)
+
+Im Reiter „Tests“ eines Requests kannst du Assertions hinterlegen, z. B.:
+
+```javascript
+pm.test("Status ist 200", () => {
+  pm.response.to.have.status(200);
+});
+
+pm.test("Response ist JSON", () => {
+  pm.response.to.be.withBody;
+  pm.response.to.have.header("Content-Type");
+  pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+});
+
+pm.test("Hat title Feld", () => {
+  const json = pm.response.json();
+  pm.expect(json).to.have.property("title");
+});
+```
+
+Bei Ausführung erscheinen Ergebnisse im Bereich „Test Results“.
+
+### 6. Collection Runner (mehrere Requests automatisiert)
+
+1. Oben links „Runner“ öffnen (oder Play‑Icon auf Collection).
+2. Collection auswählen, Environment wählen.
+3. Iterations auf gewünschte Anzahl setzen (Standard 1).
+4. Optional: CSV/JSON Datenfile anhängen (Parameter mit `{{variableName}}` im Body möglich).
+5. „Run“ starten → konsolidierte Übersicht aller Status & Tests.
+
+### 7. Nutzung über CLI (Newman)
+
+Für Skript‑/CI‑Läufe:
+
+```powershell
+npm install -g newman
+newman run Backend/postman/FWE_API.postman_collection.json -e Backend/postman/FWE_API.postman_environment.json --reporters cli
+```
+
+Optional Report als JSON oder HTML:
+
+```powershell
+newman run Backend/postman/FWE_API.postman_collection.json -e Backend/postman/FWE_API.postman_environment.json --reporters cli,html --reporter-html-export postman-report.html
+```
+
+### 8. Häufige Fehler & Hinweise
+
+- 404: Prüfen ob Backend läuft (`npm run start` im Backend).
+- ECONNREFUSED: Port falsch oder Docker DB blockiert Start – Backend Logs checken.
+- Falsches Datum: ISO Format nutzen (`YYYY-MM-DDTHH:mm:ss.sssZ`).
+- Leere Relationen: `withRelations=true` vergessen.
+- Feiertagsinfo fehlt: `withHolidays=true` Parameter setzen und Datum auf einen bekannten Feiertag legen.
+
+### 9. Erweiterungsideen
+
+- Auth hinzufügen → `Authorization: Bearer {{authToken}}`.
+- Testdaten CSV für Massen‑Erstellung von Events.
+- JSON Schema Validation via Zusatzscript (z. B. eigenes `schema` Objekt + pm.expect Vergleiche).
+
+Damit ist ein schneller manueller & automatisierter API‑Test möglich.
 
 ## 🖼️ Benutzeroberfläche & Bedienung
 

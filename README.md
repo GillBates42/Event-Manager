@@ -19,46 +19,9 @@ Kurzer Überblick über die Kern‑Mehrwerte auf einen Blick:
 - 🧪 Getrennte Unit‑ & Integrations‑Tests (Jest im Backend, Vitest im Frontend) inkl. DB‑Tests mit Testcontainers
 - 🗃️ Migration & SQL Snapshot Handling über Drizzle‑Kit
 
-## ℹ️ Überblick & Zielsetzung
-
-Das „FWE Event Management System“ ermöglicht das Erstellen, Aktualisieren und Löschen von Events und deren Beziehung zu Tags und Teilnehmenden. Es bietet:
-
-1. Zentrale API zur Pflege von Stammdaten (Events, Tags, Participants)
-2. Relationstabellen für N:M Verknüpfungen (Event↔Tag, Event↔Participant)
-3. Optionale Anreicherung eines Events durch Feiertags‑Informationen (HolidayInfo)
-
-### ✍️ Autor
-
-Ich bin der Nick Vonderschmidt. Dieses Projekt habe ich gebaut, um saubere Full‑Stack‑Patterns mit TypeScript und Webentwicklung zu üben.
-
-## 🧱 Architektur
-
-```
-Frontend (React + Vite + React Query + Axios Client)
-	↓ (HTTP / JSON)
-Backend (Express 5 + Controller Layer)
-	↓ (Repository / Drizzle ORM)
-PostgreSQL (Persistenz)
-```
-
-Layer / Verantwortlichkeiten:
-
-- Controller (`src/controller/*`): Validierung & Mapping von Requests/Responses
-- Repository (`src/database/repository/*`): Kapselt DB‑Operationen (CRUD, Relationen)
-- Schema (`src/database/schema/*`): Drizzle Tabellen & Relationen, zod Integration
-- Services (`src/services/*`): Fachliche Zusatzlogik (z. B. `holiday.service.ts`)
-- Routing (`src/routes/routes.ts`): Bindet Controller an Pfade `/api/...`
-- Fehlerbehandlung (`src/utils/global-error.ts`): Zentrale Error Middleware
-
-Frontend:
-
-- Generierter API‑Client (`src/adapter/api/__generated`) aus OpenAPI → Typsichere Requests
-- Eigene Hooks (`useEvents.ts`, `useTags.ts`, …) verwenden React Query für Caching & Status
-- Seitenstruktur: `pages/events|tags|participants` + Komponenten für Tabellen & Modals
-
 ## ✨ Features
 
-| Feature | Beschreibung | Bewertungshinweis |
+| Feature | Beschreibung | Funktion |
 |---------|--------------|-------------------|
 | Event CRUD | Erstellen, Anzeigen, Aktualisieren, Löschen von Events | Kernfunktion |
 | Tag CRUD | Verwaltung von Tags (Name, Farbe) | Unterstützt Filter & Zuordnung |
@@ -70,9 +33,37 @@ Frontend:
 | Integration Tests | Datenbank‑gestützte Repository Tests mit Testcontainers | Verifiziert Persistenz & Relationen |
 | Docker Deploy | Einheitlicher Start aller Container | Reproduzierbares Setup |
 
-## 🗄️ Datenmodell
 
-Textuelle Darstellung:
+### ✍️ Autor
+
+Ich bin der Nick Vonderschmidt. Dieses Projekt habe ich gebaut, um saubere Full‑Stack‑Patterns mit TypeScript und Webentwicklung zu üben.
+
+## 🧱 Architektur
+
+```
+Frontend (React + Vite )
+	↓ (HTTP / JSON)
+Backend (Express 5 + Controller Layer)
+	↓ (Repository / Drizzle ORM)
+PostgreSQL (Persistenz)
+```
+
+Backend:
+
+- Controller (`src/controller/*`): Validierung & Mapping von Requests/Responses
+- Repository (`src/database/repository/*`): Kapselt DB‑Operationen (CRUD, Relationen)
+- Schema (`src/database/schema/*`): Drizzle Tabellen & Relationen, zod Integration
+- Services (`src/services/*`): Fachliche Zusatzlogik (z. B. `holiday.service.ts`)
+- Routing (`src/routes/routes.ts`): Bindet Controller an Pfade `/api/...`
+- Fehlerbehandlung (`src/utils/global-error.ts`): Zentrale Error Middleware
+
+Frontend:
+
+- Generierter API‑Client (`src/adapter/api/__generated`) aus OpenAPI generiert
+- Eigene Hooks (`useEvents.ts`, `useTags.ts`, …) verwenden React Query für Caching & Status
+- Seitenstruktur: `pages/events|tags|participants` + Komponenten für Tabellen & Modals
+
+## 🗄️ Datenmodell
 
 - `event` (id UUID, title, description, location, startDatetime, timestamps)
 - `tag` (id UUID, name, color, timestamps)
@@ -116,21 +107,14 @@ curl -X POST http://localhost:3000/api/events -H "Content-Type: application/json
   "tags": [{"name": "Projekt", "color": "#FF9900"}],
   "participants": [{"name": "Alice"},{"name": "Bob"}]
 }'
-
-# Events mit Relationen laden
-curl "http://localhost:3000/api/events?withRelations=true"
-
-# Tag Events abrufen
-curl "http://localhost:3000/api/tags/<TAG_UUID>/events"
 ```
 
 ## ⬇️ Installation & Setup
 
 ### 1. Voraussetzungen
 
-- Node.js ≥ 20
+- Node.js
 - Docker & Docker Compose
-- PowerShell (Windows Standard) oder Bash
 
 ### 2. Manuelles Lokales Setup
 
@@ -165,7 +149,7 @@ npm run dev           # Vite Dev Server
 |--------|------|
 | `npm run dev` | Entwicklung mit Hot Reload |
 | `npm run build` | TypeScript Build in `dist/` |
-| `npm start` | Produktion (nutzt kompilierten Code) |
+| `npm start` | startet Backend |
 | `npm run test` | Alle Jest Tests |
 | `npm run test:unit` | Nur Unit Tests |
 | `npm run test:coverage` | Coverage Report |
@@ -177,7 +161,6 @@ npm run dev           # Vite Dev Server
 | `npm run dev` | Vite Dev Server |
 | `npm run build` | Produktionsbuild (TypeScript + Bundling) |
 | `npm run preview` | Lokale Vorschau des Build |
-| `npm run test` | Vitest (Headless) |
 | `npm run generate:api` | OpenAPI Client Code generieren |
 
 ## 🧪 Tests

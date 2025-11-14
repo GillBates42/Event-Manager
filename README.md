@@ -2,8 +2,6 @@
 
 # 📄 Event Management System (FWE)
 
-> 
-
 <br/>
 
 </div>
@@ -13,15 +11,12 @@
 Kurzer Überblick über die Kern‑Mehrwerte auf einen Blick:
 
 - ✅ Einheitliches Event‑Verwaltungssystem: Events mit Tags & Teilnehmenden verknüpfen
-- 🏷️ Tag‑basierte Filter & Tag→Events Ansicht
+- 🏷️ Tag‑basierte Filter und Such & Tag→Events Ansicht
 - 👥 Teilnehmer‑Zuordnung direkt beim Erstellen & Aktualisieren eines Events
 - 📅 Feiertags‑Erkennung (HolidayInfo) für Event‑Datum (Freestyle Feature)
 - 🧱 Klare Layer: Controller → Repository → Drizzle ORM → PostgreSQL
 - 🔌 Vollständige OpenAPI 3.1 Spezifikation (`openapispec.yml`) + automatisierte Client‑Generierung (Axios)
 - 🧪 Getrennte Unit‑ & Integrations‑Tests (Jest im Backend, Vitest im Frontend) inkl. DB‑Tests mit Testcontainers
-- 📦 Docker Compose für Backend, Frontend & PostgreSQL – reproduzierbares Setup mit einem Befehl
-- ⚙️ TypeScript überall, strenges Linting & Formatierung (ESLint, Prettier)
-- 🚀 Schnelle lokale Entwicklung via Hot Reload (`tsx` / `vite`)
 - 🗃️ Migration & SQL Snapshot Handling über Drizzle‑Kit
 
 ## ℹ️ Überblick & Zielsetzung
@@ -34,7 +29,7 @@ Das „FWE Event Management System“ ermöglicht das Erstellen, Aktualisieren u
 
 ### ✍️ Autor
 
-Ich bin Nick Vonderschmidt. Dieses Projekt habe ich gebaut, um saubere Full‑Stack‑Patterns mit TypeScript und Webentwicklung zu üben.
+Ich bin der Nick Vonderschmidt. Dieses Projekt habe ich gebaut, um saubere Full‑Stack‑Patterns mit TypeScript und Webentwicklung zu üben.
 
 ## 🧱 Architektur
 
@@ -61,7 +56,7 @@ Frontend:
 - Eigene Hooks (`useEvents.ts`, `useTags.ts`, …) verwenden React Query für Caching & Status
 - Seitenstruktur: `pages/events|tags|participants` + Komponenten für Tabellen & Modals
 
-## ✨ Features (Explizit dokumentiert)
+## ✨ Features
 
 | Feature | Beschreibung | Bewertungshinweis |
 |---------|--------------|-------------------|
@@ -75,7 +70,7 @@ Frontend:
 | Integration Tests | Datenbank‑gestützte Repository Tests mit Testcontainers | Verifiziert Persistenz & Relationen |
 | Docker Deploy | Einheitlicher Start aller Container | Reproduzierbares Setup |
 
-## 🗄️ Datenmodell (ER Überblick)
+## 🗄️ Datenmodell
 
 Textuelle Darstellung:
 
@@ -185,12 +180,12 @@ npm run dev           # Vite Dev Server
 | `npm run test` | Vitest (Headless) |
 | `npm run generate:api` | OpenAPI Client Code generieren |
 
-## 🧪 Tests (Verbindliche Anleitung)
+## 🧪 Tests
 
 ### Backend
 
 - Unit Tests: Controller & Services isoliert
-- Integrations‑Tests: Repository + echte PostgreSQL via Testcontainers
+- Integrations‑Tests
 
 Ausführen:
 
@@ -243,7 +238,6 @@ Damit kannst du die REST‑API schnell manuell oder automatisiert prüfen.
 
 Typische Variablen (Beispiele, falls noch nicht gesetzt):
 - `baseUrl` = http://localhost:3000/api
-- Optional später: `authToken` (falls Auth ergänzt wird)
 
 Speichern → sicherstellen, dass das Environment ausgewählt ist.
 
@@ -269,69 +263,7 @@ In den Requests wird `{{baseUrl}}` automatisch ersetzt, z. B. `{{baseUrl}}/event
 }
 ```
 
-### 5. Tests in Postman hinzufügen (optional)
-
-Im Reiter „Tests“ eines Requests kannst du Assertions hinterlegen, z. B.:
-
-```javascript
-pm.test("Status ist 200", () => {
-  pm.response.to.have.status(200);
-});
-
-pm.test("Response ist JSON", () => {
-  pm.response.to.be.withBody;
-  pm.response.to.have.header("Content-Type");
-  pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
-});
-
-pm.test("Hat title Feld", () => {
-  const json = pm.response.json();
-  pm.expect(json).to.have.property("title");
-});
-```
-
-Bei Ausführung erscheinen Ergebnisse im Bereich „Test Results“.
-
-### 6. Collection Runner (mehrere Requests automatisiert)
-
-1. Oben links „Runner“ öffnen (oder Play‑Icon auf Collection).
-2. Collection auswählen, Environment wählen.
-3. Iterations auf gewünschte Anzahl setzen (Standard 1).
-4. Optional: CSV/JSON Datenfile anhängen (Parameter mit `{{variableName}}` im Body möglich).
-5. „Run“ starten → konsolidierte Übersicht aller Status & Tests.
-
-### 7. Nutzung über CLI (Newman)
-
-Für Skript‑/CI‑Läufe:
-
-```powershell
-npm install -g newman
-newman run Backend/postman/FWE_API.postman_collection.json -e Backend/postman/FWE_API.postman_environment.json --reporters cli
-```
-
-Optional Report als JSON oder HTML:
-
-```powershell
-newman run Backend/postman/FWE_API.postman_collection.json -e Backend/postman/FWE_API.postman_environment.json --reporters cli,html --reporter-html-export postman-report.html
-```
-
-### 8. Häufige Fehler & Hinweise
-
-- 404: Prüfen ob Backend läuft (`npm run start` im Backend).
-- ECONNREFUSED: Port falsch oder Docker DB blockiert Start – Backend Logs checken.
-- Falsches Datum: ISO Format nutzen (`YYYY-MM-DDTHH:mm:ss.sssZ`).
-- Leere Relationen: `withRelations=true` vergessen.
-- Feiertagsinfo fehlt: `withHolidays=true` Parameter setzen und Datum auf einen bekannten Feiertag legen.
-
-### 9. Erweiterungsideen
-
-- Auth hinzufügen → `Authorization: Bearer {{authToken}}`.
-- Testdaten CSV für Massen‑Erstellung von Events.
-- JSON Schema Validation via Zusatzscript (z. B. eigenes `schema` Objekt + pm.expect Vergleiche).
-
-Damit ist ein schneller manueller & automatisierter API‑Test möglich.
-
-## 🖼️ Benutzeroberfläche & Bedienung
+## 🖼️ Benutzeroberfläche & Funktionen
 
 In diesem Abschnitt wird die Oberfläche beschrieben: Navigation, Seitenaufbau, Symbole, Filter und Modals sowie das Verhalten bei Klicks.
 
@@ -436,8 +368,8 @@ Hinweis zu Wochentagen: Ein expliziter Filter nach einem Wochentag (z. B. „nur
 
 ### Interaktions‑Hinweise
 
-- Alle Buttons besitzen sinnvolle ARIA‑Labels oder Texte („Details anzeigen“, „Event bearbeiten“ etc.).
-- Tabellen unterstützen „Details“ inline, ohne Seitenwechsel – schnellere Einsicht in verknüpfte Tags/Teilnehmer.
+- Alle Buttons besitzen ARIA‑Labels oder Texte („Details anzeigen“, „Event bearbeiten“ etc.).
+- Tabellen unterstützen „Details“ inline, ohne Seitenwechsel schnellere Einsicht in verknüpfte Tags/Teilnehmer.
 - Filter wirken sofort; es ist kein zusätzlicher „Suchen“‑Button notwendig. Die URL spiegelt den Filterzustand wider.
 
 ## 🎬 Beispielablauf (End‑to‑End)
@@ -458,6 +390,77 @@ Hinweis zu Wochentagen: Ein expliziter Filter nach einem Wochentag (z. B. „nur
 | Qualität | ESLint, Prettier |
 | Infrastruktur | Docker Compose, Postgres 16-alpine |
 
+
+## 🆓 Freestyle Feature: Feiertags‑Integration (HolidayInfo)
+
+Dieses Feature ist bewusst als "Freestyle" umgesetzt und erweitert das Kernsystem rein additiv – ohne das Persistenz‑Modell zu verändern. Es reichert Events zur Laufzeit mit einer `holidayInfo` Struktur an, sofern der Client dies explizit anfordert.
+
+### 🔍 Ziel & Mehrwert
+
+- Bessere Planung: Sichtbarkeit, ob ein Event auf einen gesetzlichen Feiertag fällt → erleichtert Terminwahl & Ressourcenplanung.
+- Schnelle Filterung: Frontend erlaubt „Nur Termine an Feiertagen anzeigen“ (nutzt `holidayInfo.isHoliday`).
+- Keine Daten‑Redundanz: Feiertagsdaten werden nicht gespeichert, sondern on‑demand ermittelt.
+- Konfigurierbar: Land (ISO Country Code) via ENV ohne Codeänderung.
+
+### 🌐 Externe API
+
+Verwendete Public Holiday API: **Nager.Date**
+
+Basis‑URL (Default): `https://date.nager.at/api/v3`
+Endpoint‑Pattern: `/PublicHolidays/{year}/{countryCode}`
+
+Beispiel Request (Deutschland 2025):
+
+```powershell
+curl https://date.nager.at/api/v3/PublicHolidays/2025/DE
+```
+
+Antwort (gekürzt):
+
+```json
+[
+  { "date": "2025-01-01", "localName": "Neujahr", "name": "New Year's Day", "countryCode": "DE" },
+  { "date": "2025-04-18", "localName": "Karfreitag", "name": "Good Friday", "countryCode": "DE" }
+]
+```
+
+### ⚙️ Einbindung im Backend
+
+ENV Variablen (siehe `src/config/env.config.ts`):
+
+| Variable | Default | Bedeutung |
+|----------|---------|-----------|
+| `COUNTRY_CODE` | `DE` | Land für Feiertagsabfrage |
+| `HOLIDAY_API_BASE` | `https://date.nager.at/api/v3` | Basis der Holiday API |
+
+Service: `HolidayService` (`src/services/holiday.service.ts`)
+
+
+### 🧪 Nutzung über API
+
+Standard Event Liste ohne Feiertage:
+
+```powershell
+curl "http://localhost:3000/api/events?withRelations=true"
+```
+
+Mit Feiertags‑Anreicherung:
+
+```powershell
+curl "http://localhost:3000/api/events?withRelations=true&withHolidays=true"
+```
+
+Frontend Filter „Nur Termine an Feiertagen anzeigen“ setzt intern `withHolidays=true` und blendet alle `holidayInfo.isHoliday === false` aus.
+
+### ✅ Mehrwert zusammengefasst
+
+| Aspekt | Beschreibung |
+|--------|--------------|
+| Planung | Frühzeitiger Hinweis auf gesetzliche Feiertage vermeidet Fehlterminierung |
+| UX | Visuelles Badge + optionaler Feiertagsname steigert Kontext für Anwender |
+| Performance | Jahres‑Caching minimiert externe API Calls |
+| Robustheit | Fehler beim Abruf blockieren nie Event Anzeige |
+| Erweiterbarkeit | Anpassung auf andere Länder durch `COUNTRY_CODE` ohne Codeänderung |
 
 ## 🤝 Beiträge & Feedback
 
